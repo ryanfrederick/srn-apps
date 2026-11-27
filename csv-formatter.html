@@ -66,6 +66,8 @@
     <input type="file" id="csvFile" accept=".csv">
   </div>
 
+  <p id="status" role="status" style="color:#2e7d32;font-size:14px;min-height:1em;margin:0 0 8px;"></p>
+
   <textarea id="output" readonly></textarea>
 
   <div style="display:flex;align-items:center;">
@@ -79,51 +81,99 @@
     const output = document.getElementById('output');
     const copyBtn = document.getElementById('copyBtn');
     const copyMsg = document.getElementById('copyMsg');
+    const statusEl = document.getElementById('status');
 
-    function parseCSV(text) {
-      return text
-        .split(/\r?\n/)
-        .map(line => line.trim())
-        .filter(line => line.length > 0)
-        .map(line => {
-          // Handle quoted fields
-          const fields = [];
-          let current = '';
-          let inQuotes = false;
-          for (let i = 0; i < line.length; i++) {
-            const ch = line[i];
-            if (ch === '"') {
-              inQuotes = !inQuotes;
-            } else if (ch === ',' && !inQuotes) {
-              fields.push(current.trim());
-              current = '';
+    // Reads CSV text into rows of trimmed cells. Handles quoted fields, doubled
+    // quotes (""), line breaks inside quotes, Windows/Mac line endings, and the
+    // invisible "BOM" character Excel adds. Completely blank rows are dropped.
+    function parseCSVText(text) {
+        text = text.replace(/^﻿/, '');
+        const rows = [];
+        let row = [], field = '', inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            if (inQuotes) {
+                if (ch === '"') {
+                    if (text[i + 1] === '"') { field += '"'; i++; }
+                    else inQuotes = false;
+                } else {
+                    field += ch;
+                }
+            } else if (ch === '"') {
+                inQuotes = true;
+            } else if (ch === ',') {
+                row.push(field); field = '';
+            } else if (ch === '\r' || ch === '\n') {
+                if (ch === '\r' && text[i + 1] === '\n') i++;
+                row.push(field); rows.push(row);
+                row = []; field = '';
             } else {
-              current += ch;
+                field += ch;
             }
-          }
-          fields.push(current.trim());
-          return fields;
-        });
+        }
+        if (field !== '' || row.length) { row.push(field); rows.push(row); }
+        return rows
+            .map(r => r.map(c => c.replace(/\s*[\r\n]+\s*/g, ' ').trim()))   // line breaks inside a cell become a space
+            .filter(r => r.some(c => c !== ''));
     }
 
-    function formatRows(rows, mode) {
-      return rows.map(cols => {
-        const lastName = cols[0] || '';
-        const firstName = cols[1] || '';
+    // "First Name", "first_name", "FIRSTNAME" etc. all become "firstname"
+    function normalizeHeader(h) {
+        return String(h).toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    // A first row like "Last Name, First Name, Email" is a header, not a person
+    const HEADER_WORDS = {
+      last:  ['lastname', 'last', 'lname', 'surname', 'familyname'],
+      first: ['firstname', 'first', 'fname', 'givenname'],
+      email: ['email', 'emailaddress', 'mail'],
+    };
+    const ALL_HEADER_WORDS = [].concat(HEADER_WORDS.last, HEADER_WORDS.first, HEADER_WORDS.email, ['name']);
+
+    function readPeople(text) {
+      const rows = parseCSVText(text);
+      let cols = { last: 0, first: 1, email: 2 };   // default: no header, fixed order
+      let headerSkipped = false;
+      if (rows.length && rows[0].some(c => ALL_HEADER_WORDS.includes(normalizeHeader(c)))) {
+        const norm = rows[0].map(normalizeHeader);
+        Object.keys(HEADER_WORDS).forEach(k => {
+          const idx = norm.findIndex(h => HEADER_WORDS[k].includes(h));
+          if (idx !== -1) cols[k] = idx;
+        });
+        rows.shift();
+        headerSkipped = true;
+      }
+      const people = rows.map(r => ({
+        last:  r[cols.last]  || '',
+        first: r[cols.first] || '',
+        email: (r[cols.email] || '').replace(/\s+/g, ''),
+      }));
+      return { people, headerSkipped };
+    }
+
+    function formatRows(people, mode) {
+      return people.map(p => {
+        const name = p.first ? `${p.last}, ${p.first}` : p.last;
         if (mode === 'illness') {
-          return `'${lastName}, ${firstName}',`;
-        } else {
-          const email = cols[2] || '';
-          return `{ name: "${lastName}, ${firstName}", email: "${email}" },`;
+          // escape backslashes and apostrophes (e.g. O'Brien) so the line is valid code
+          return `'${name.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',`;
         }
+        return `{ name: ${JSON.stringify(name)}, email: ${JSON.stringify(p.email)} },`;
       }).join('\n');
     }
 
     function processFile(file) {
       const reader = new FileReader();
       reader.onload = function (e) {
-        const rows = parseCSV(e.target.result);
-        output.value = formatRows(rows, modeSelect.value);
+        const { people, headerSkipped } = readPeople(e.target.result);
+        output.value = formatRows(people, modeSelect.value);
+        let msg = `${people.length} name${people.length === 1 ? '' : 's'} formatted.`;
+        if (headerSkipped) msg += ' The header row was recognized and skipped.';
+        if (modeSelect.value === 'epass') {
+          const noEmail = people.filter(p => !p.email).length;
+          if (noEmail) msg += ` ${noEmail} ${noEmail === 1 ? 'has' : 'have'} no email address.`;
+        }
+        statusEl.textContent = msg;
       };
       reader.readAsText(file);
     }
@@ -137,10 +187,26 @@
     });
 
     copyBtn.addEventListener('click', function () {
-      navigator.clipboard.writeText(output.value).then(() => {
+      if (!output.value) return;
+      const shown = () => {
         copyMsg.classList.add('show');
         setTimeout(() => copyMsg.classList.remove('show'), 1500);
-      });
+      };
+      const fallback = () => {
+        output.select();
+        try {
+          if (!document.execCommand('copy')) throw new Error('copy failed');
+          window.getSelection().removeAllRanges();
+          shown();
+        } catch (e) {
+          alert('Copy failed. Please select the text manually and press Ctrl+C.');
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(output.value).then(shown).catch(fallback);
+      } else {
+        fallback();
+      }
     });
   </script>
 </body>

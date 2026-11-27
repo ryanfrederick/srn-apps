@@ -55,6 +55,14 @@
         button:hover {
             background-color: #45a049;
         }
+        .status {
+            font-size: 14px;
+            color: #2e7d32;
+        }
+        .status.warn {
+            color: #b45309;
+            font-weight: bold;
+        }
         button:disabled {
             background-color: #cccccc;
             cursor: not-allowed;
@@ -68,6 +76,7 @@
         <div class="section">
             <label for="fileInput">Choose CSV File:</label>
             <input type="file" id="fileInput" accept=".csv" />
+            <div id="status" class="status" role="status"></div>
         </div>
 
         <div class="section" id="checkboxSection" style="display: none;">
@@ -107,65 +116,108 @@
             reader.readAsText(file);
         }
 
+        // Reads CSV text into rows of trimmed cells. Handles quoted fields, doubled
+        // quotes (""), line breaks inside quotes, Windows/Mac line endings, and the
+        // invisible "BOM" character Excel adds. Completely blank rows are dropped.
+        function parseCSVText(text) {
+            text = text.replace(/^﻿/, '');
+            const rows = [];
+            let row = [], field = '', inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (inQuotes) {
+                    if (ch === '"') {
+                        if (text[i + 1] === '"') { field += '"'; i++; }
+                        else inQuotes = false;
+                    } else {
+                        field += ch;
+                    }
+                } else if (ch === '"') {
+                    inQuotes = true;
+                } else if (ch === ',') {
+                    row.push(field); field = '';
+                } else if (ch === '\r' || ch === '\n') {
+                    if (ch === '\r' && text[i + 1] === '\n') i++;
+                    row.push(field); rows.push(row);
+                    row = []; field = '';
+                } else {
+                    field += ch;
+                }
+            }
+            if (field !== '' || row.length) { row.push(field); rows.push(row); }
+            return rows
+                .map(r => r.map(c => c.replace(/\s*[\r\n]+\s*/g, ' ').trim()))   // line breaks inside a cell become a space
+                .filter(r => r.some(c => c !== ''));
+        }
+
+        // "First Name", "first_name", "FIRSTNAME" etc. all become "firstname"
+        function normalizeHeader(h) {
+            return String(h).toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        // Accepted spellings for each column (compared after normalizeHeader)
+        const COLUMNS = {
+            'First Name': ['firstname', 'first', 'fname', 'givenname', 'studentfirstname'],
+            'Last Name':  ['lastname', 'last', 'lname', 'surname', 'familyname', 'studentlastname'],
+            'Email':      ['email', 'emailaddress', 'mail', 'studentemail'],
+            'Site':       ['site', 'school', 'sitename', 'schoolname', 'location', 'building'],
+        };
+        let hasSiteColumn = false;
+
         function parseCSV(text) {
-            const lines = text.split('\n').filter(line => line.trim());
-            if (lines.length < 2) {
+            const rows = parseCSVText(text);
+            const status = document.getElementById('status');
+            status.className = 'status';
+            status.textContent = '';
+
+            if (rows.length < 2) {
                 alert('CSV file must have at least a header row and one data row');
                 return;
             }
 
-            // Parse header
-            headers = parseCSVLine(lines[0]);
-            
-            // Parse data rows
-            csvData = [];
-            for (let i = 1; i < lines.length; i++) {
-                const values = parseCSVLine(lines[i]);
-                if (values.length === headers.length) {
-                    const row = {};
-                    headers.forEach((header, index) => {
-                        let value = values[index].trim();
-                        // Remove whitespace from email field
-                        if (header === 'Email') {
-                            value = value.replace(/\s+/g, '');
-                        }
-                        row[header] = value;
-                    });
-                    csvData.push(row);
-                }
+            // Find each column by name, no matter its position or capitalization
+            headers = rows[0];
+            const normalized = headers.map(normalizeHeader);
+            const colIndex = {};
+            Object.keys(COLUMNS).forEach(name => {
+                colIndex[name] = normalized.findIndex(h => COLUMNS[name].includes(h));
+            });
+            const missing = ['First Name', 'Last Name', 'Email'].filter(n => colIndex[n] === -1);
+            if (missing.length) {
+                alert('Could not find these columns in the CSV file: ' + missing.join(', ') +
+                      '\n\nThe first row of the file must contain the column names ' +
+                      '"First Name", "Last Name", "Email", and "Site".');
+                return;
             }
+            hasSiteColumn = colIndex['Site'] !== -1;
+
+            // Every row is kept, even if it has extra or missing cells
+            csvData = rows.slice(1).map(values => {
+                const row = {};
+                Object.keys(COLUMNS).forEach(name => {
+                    const idx = colIndex[name];
+                    row[name] = idx === -1 ? '' : (values[idx] || '');
+                });
+                row['Email'] = row['Email'].replace(/\s+/g, '');   // remove spaces from email
+                return row;
+            });
+
+            const incomplete = csvData.filter(r => !r['First Name'] || !r['Last Name'] || !r['Email']).length;
+            let msg = `Loaded ${csvData.length} student${csvData.length === 1 ? '' : 's'}.`;
+            if (incomplete) {
+                msg += ` ${incomplete} ${incomplete === 1 ? 'is' : 'are'} missing a name or email (marked with ⚠ below).`;
+                status.className = 'status warn';
+            }
+            if (!hasSiteColumn) {
+                msg += ' No "Site" column was found, so the STB format will have blank schools.';
+                status.className = 'status warn';
+            }
+            status.textContent = msg;
 
             displayCheckboxList();
             document.getElementById('checkboxSection').style.display = 'block';
             document.getElementById('formatSection').style.display = 'block';
             document.getElementById('downloadSection').style.display = 'block';
-        }
-
-        function parseCSVLine(line) {
-            const result = [];
-            let current = '';
-            let inQuotes = false;
-
-            for (let i = 0; i < line.length; i++) {
-                const char = line[i];
-                
-                if (char === '"') {
-                    if (inQuotes && line[i + 1] === '"') {
-                        current += '"';
-                        i++;
-                    } else {
-                        inQuotes = !inQuotes;
-                    }
-                } else if (char === ',' && !inQuotes) {
-                    result.push(current);
-                    current = '';
-                } else {
-                    current += char;
-                }
-            }
-            result.push(current);
-            
-            return result;
         }
 
         function displayCheckboxList() {
@@ -187,7 +239,10 @@
                 label.style.display = 'inline';
                 label.style.marginLeft = '5px';
                 label.style.fontWeight = 'normal';
-                label.textContent = `${row['Last Name']}, ${row['First Name']}`;
+                const incomplete = !row['First Name'] || !row['Last Name'] || !row['Email'];
+                label.textContent = `${row['Last Name'] || '(no last name)'}, ${row['First Name'] || '(no first name)'}` +
+                    (row['Email'] ? '' : ' — no email') + (incomplete ? ' ⚠' : '');
+                if (incomplete) label.style.color = '#b45309';
 
                 div.appendChild(checkbox);
                 div.appendChild(label);
