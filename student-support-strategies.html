@@ -1,0 +1,3996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Support Strategies</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f7;
+      color: #2d3748;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      text-align: center;
+      padding: 32px 24px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      border-radius: 14px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+    }
+    .page-header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; }
+    .page-header p  { margin-top: 6px; opacity: 0.88; font-size: 0.97rem; }
+
+    /* ── Sections ── */
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-left: 5px solid #3b82f6;
+    }
+    .section.health   { border-left-color: #10b981; }
+    .section.nursing  { border-left-color: #0891b2; }
+    .section.socemot  { border-left-color: #f59e0b; }
+    .section.safety   { border-left-color: #ef4444; }
+    .section.comm     { border-left-color: #8b5cf6; }
+    .section.mobility { border-left-color: #ec4899; }
+    .section.output   { border-left-color: #14b8a6; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .section.health  .section-title { color: #059669; }
+    .section.nursing .section-title { color: #0e7490; }
+    .section.socemot .section-title { color: #d97706; }
+    .section.safety  .section-title { color: #dc2626; }
+    .section.comm    .section-title { color: #7c3aed; }
+    .section.mobility .section-title { color: #db2777; }
+    .section.output  .section-title { color: #0d9488; }
+    .section-title:not([class]) { color: #1d4ed8; }
+
+    .icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .section.health  .icon-badge { background: #ecfdf5; }
+    .section.nursing .icon-badge { background: #ecfeff; }
+    .section.socemot .icon-badge { background: #fffbeb; }
+    .section.safety  .icon-badge { background: #fef2f2; }
+    .section.comm    .icon-badge { background: #f5f3ff; }
+    .section.mobility .icon-badge { background: #fdf2f8; }
+    .section.output  .icon-badge { background: #f0fdfa; }
+
+    /* ── Form controls ── */
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="tel"],
+    .form-group input[type="number"],
+    .form-group select,
+    .form-group textarea,
+    #output-textarea {
+      padding: 10px 13px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      color: #1e293b;
+      background: #f8fafc;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+      cursor: pointer;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus,
+    #output-textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.14);
+      background: #fff;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 82px; }
+
+    /* ── Parent cards ── */
+    .parent-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .parent-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .parent-card h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .parent-card .form-group { margin-bottom: 10px; }
+    .parent-card .form-group:last-child { margin-bottom: 0; }
+
+    /* ── Subsection labels ── */
+    .sub-label {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: #334155;
+      margin: 22px 0 12px;
+    }
+    .sub-label:first-child { margin-top: 0; }
+
+    /* ── Checkboxes ── */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 9px;
+    }
+
+    .cb-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+    .cb-item:hover { border-color: #93c5fd; background: #eff6ff; }
+    .cb-item:has(input:checked) { border-color: #3b82f6; background: #dbeafe; }
+    .section.health  .cb-item:has(input:checked) { border-color: #10b981; background: #d1fae5; }
+    .section.nursing .cb-item:has(input:checked) { border-color: #0891b2; background: #cffafe; }
+    .section.socemot .cb-item:has(input:checked) { border-color: #f59e0b; background: #fef3c7; }
+    .section.safety  .cb-item:has(input:checked) { border-color: #ef4444; background: #fee2e2; }
+    .section.comm    .cb-item:has(input:checked) { border-color: #8b5cf6; background: #ede9fe; }
+    .section.mobility .cb-item:has(input:checked) { border-color: #ec4899; background: #fce7f3; }
+
+    .cb-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .section.health  .cb-item input { accent-color: #10b981; }
+    .section.nursing .cb-item input { accent-color: #0891b2; }
+    .section.socemot .cb-item input { accent-color: #f59e0b; }
+    .section.safety  .cb-item input { accent-color: #ef4444; }
+    .section.comm    .cb-item input { accent-color: #8b5cf6; }
+    .section.mobility .cb-item input { accent-color: #ec4899; }
+
+    .cb-item span { font-size: 0.88rem; color: #475569; line-height: 1.4; }
+    .cb-item:has(input:checked) span { color: #1e293b; font-weight: 600; }
+
+    hr.divider { border: none; border-top: 2px solid #f1f5f9; margin: 24px 0; }
+
+    /* ── Generate button ── */
+    .btn-generate {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 22px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(59,130,246,0.45); }
+    .btn-generate:active { transform: translateY(0); }
+
+    /* ── Output section ── */
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .btn-copy {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      background: #14b8a6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.15s;
+    }
+    .btn-copy:hover { background: #0d9488; transform: translateY(-1px); }
+    .btn-copy.copied { background: #059669; }
+    .btn-copy:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+    .output-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-pdf { background: #dc2626; }
+    .btn-pdf:hover { background: #b91c1c; }
+
+    /* ── Edit / Preview tabs ── */
+    .view-tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 14px; flex-wrap: wrap; }
+    .view-tab {
+      padding: 9px 18px;
+      border: 2px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: -2px;
+    }
+    .view-tab:hover { background: #e2e8f0; }
+    .view-tab.active { background: #fff; color: #0d9488; border-color: #e2e8f0; border-bottom: 2px solid #fff; }
+
+    .output-hint { margin-top: 12px; font-size: 0.85rem; color: #64748b; }
+
+    /* ── Rendered markdown preview ── */
+    .md-preview {
+      min-height: 480px;
+      padding: 32px 40px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+      overflow-x: auto;
+    }
+    .md-preview > :first-child { margin-top: 0; }
+    .md-preview h1, .md-preview h2, .md-preview h3,
+    .md-preview h4, .md-preview h5, .md-preview h6 { color: #1e293b; line-height: 1.3; margin: 1.3em 0 0.5em; }
+    .md-preview h1 { font-size: 1.75rem; padding-bottom: 6px; border-bottom: 3px solid #3b82f6; }
+    .md-preview h2 { font-size: 1.35rem; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
+    .md-preview h3 { font-size: 1.12rem; }
+    .md-preview h4 { font-size: 1rem; }
+    .md-preview h5 { font-size: 0.92rem; }
+    .md-preview h6 { font-size: 0.88rem; color: #64748b; }
+    .md-preview p, .md-preview ul, .md-preview ol,
+    .md-preview blockquote, .md-preview pre, .md-preview table { margin: 0 0 0.9em; }
+    .md-preview ul, .md-preview ol { padding-left: 1.8em; }
+    .md-preview li { margin: 0.15em 0; }
+    .md-preview li > ul, .md-preview li > ol { margin: 0.15em 0; }
+    .md-preview li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.4em; }
+    .md-preview input[type="checkbox"] { margin-right: 6px; }
+    .md-preview a { color: #1d4ed8; }
+    .md-preview strong { font-weight: 700; }
+    .md-preview del { color: #64748b; }
+    .md-preview hr { border: none; border-top: 2px solid #e2e8f0; margin: 1.4em 0; }
+    .md-preview blockquote { border-left: 4px solid #cbd5e1; padding: 2px 0 2px 14px; color: #475569; }
+    .md-preview code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .md-preview pre { background: #f1f5f9; padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+    .md-preview pre code { background: none; padding: 0; }
+    .md-preview table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; }
+    .md-preview th, .md-preview td { border: 1px solid #cbd5e1; padding: 6px 12px; vertical-align: top; }
+    .md-preview th { background: #f1f5f9; font-weight: 700; }
+    .md-preview img { max-width: 100%; }
+    .md-preview .md-empty { color: #94a3b8; font-style: italic; }
+
+    #output-textarea {
+      width: 100%;
+      min-height: 480px;
+      padding: 16px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.87rem;
+      line-height: 1.75;
+      resize: vertical;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .parent-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 1.45rem; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+      .output-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .md-preview { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE HEADER
+══════════════════════════════════════════════════ -->
+<div class="page-header">
+  <h1>Student Support Strategies</h1>
+  <p>Complete each section, then click <strong>Generate Student Support Strategies</strong> to build the document. Preview it or download it as a PDF.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     DEMOGRAPHICS
+══════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-title">
+    <div class="icon-badge">👤</div>
+    Student Demographics
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="student-name">Student Name</label>
+      <input type="text" id="student-name" placeholder="Full legal name">
+    </div>
+    <div class="form-group">
+      <label for="grade">Grade</label>
+      <input type="text" id="grade" placeholder="e.g. 3rd, 10th, Pre-K">
+    </div>
+    <div class="form-group">
+      <label for="dob">Date of Birth</label>
+      <input type="text" id="dob" placeholder="MM/DD/YYYY">
+    </div>
+    <div class="form-group">
+      <label for="school-year">School Year</label>
+      <input type="text" id="school-year" placeholder="e.g. 2025–2026">
+    </div>
+  </div>
+
+  <div class="parent-grid">
+    <div class="parent-card">
+      <h4>Contact Person 1</h4>
+      <div class="form-group">
+        <label for="parent1-rel">Relationship</label>
+        <select id="parent1-rel">
+          <option value="Mother">Mother</option>
+          <option value="Father">Father</option>
+          <option value="Guardian">Guardian</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="parent1-name">Name</label>
+        <input type="text" id="parent1-name" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label for="parent1-phone">Phone Number</label>
+        <input type="tel" id="parent1-phone" placeholder="(555) 000-0000">
+      </div>
+    </div>
+    <div class="parent-card">
+      <h4>Contact Person 2</h4>
+      <div class="form-group">
+        <label for="parent2-rel">Relationship</label>
+        <select id="parent2-rel">
+          <option value="Father">Father</option>
+          <option value="Mother">Mother</option>
+          <option value="Guardian">Guardian</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="parent2-name">Name</label>
+        <input type="text" id="parent2-name" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label for="parent2-phone">Phone Number</label>
+        <input type="tel" id="parent2-phone" placeholder="(555) 000-0000">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     HEALTH
+══════════════════════════════════════════════════ -->
+<div class="section health">
+  <div class="section-title">
+    <div class="icon-badge">🏥</div>
+    Health
+  </div>
+
+  <div class="form-group" style="margin-bottom:16px">
+    <label for="diagnoses">Medical Diagnoses</label>
+    <textarea id="diagnoses" placeholder="List all relevant medical, developmental, or psychological diagnoses (e.g., Autism Spectrum Disorder Level 2, ADHD, Down Syndrome, Cerebral Palsy, Epilepsy...)"></textarea>
+  </div>
+
+  <div class="form-group" style="margin-bottom:16px">
+    <label for="allergies">Allergies</label>
+    <textarea id="allergies" placeholder="List all known allergies and severity — food, environmental, medication, latex, etc. (e.g., Severe peanut allergy — carries EpiPen, Bee sting allergy...)"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="medications">Current Medications</label>
+    <textarea id="medications" placeholder="List medications, dosages, and administration times (e.g., Sertraline 50mg — morning, Concerta 18mg — 8:00 AM with breakfast...)"></textarea>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     NURSING TRAINING / DELEGATION
+══════════════════════════════════════════════════ -->
+<div class="section nursing">
+  <div class="section-title">
+    <div class="icon-badge">🩺</div>
+    Nursing Training / Delegation
+  </div>
+
+  <div class="sub-label">Procedures Requiring Nurse Training or Delegation</div>
+  <div class="checkbox-grid" id="nursing-grid"></div>
+
+  <hr class="divider">
+
+  <div class="form-group">
+    <label for="nursing-notes">Additional Nursing Notes</label>
+    <textarea id="nursing-notes" style="min-height:80px"
+      placeholder="Specify any additional nursing procedures, delegation details, or special instructions not listed above..."></textarea>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MOBILITY
+══════════════════════════════════════════════════ -->
+<div class="section mobility">
+  <div class="section-title">
+    <div class="icon-badge">♿</div>
+    Mobility
+  </div>
+
+  <div class="sub-label">Mobility Status &amp; Equipment</div>
+  <div class="checkbox-grid" id="mobility-status-grid"></div>
+
+  <hr class="divider">
+
+  <div class="sub-label">Mobility Supports &amp; Accommodations</div>
+  <div class="checkbox-grid" id="mobility-supports-grid"></div>
+
+  <hr class="divider">
+
+  <div class="form-group">
+    <label for="mobility-notes">Additional Mobility Notes</label>
+    <textarea id="mobility-notes" style="min-height:80px"
+      placeholder="Describe transfer techniques, positioning schedules, equipment details, weight-bearing restrictions, PT/OT recommendations, or other mobility instructions..."></textarea>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SOCIAL / EMOTIONAL
+══════════════════════════════════════════════════ -->
+<div class="section socemot">
+  <div class="section-title">
+    <div class="icon-badge">💛</div>
+    Social / Emotional
+  </div>
+
+  <div class="sub-label">Documented Behaviors</div>
+  <div class="checkbox-grid" id="behaviors-grid"></div>
+
+  <hr class="divider">
+
+  <div class="form-group">
+    <label for="triggers">Known Triggers</label>
+    <textarea id="triggers" style="min-height:100px"
+      placeholder="Describe situations, sensory inputs, or events known to escalate behaviors (e.g., loud or sudden noises, unexpected schedule changes, physical contact, transitioning between activities, certain textures or foods, peer conflict...)"></textarea>
+  </div>
+
+  <hr class="divider">
+
+  <div class="sub-label">Behavioral Interventions</div>
+  <div class="checkbox-grid" id="interventions-grid"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SAFETY
+══════════════════════════════════════════════════ -->
+<div class="section safety">
+  <div class="section-title">
+    <div class="icon-badge">🛡️</div>
+    Safety
+  </div>
+
+  <div class="sub-label">Recommended Safety Supports</div>
+  <div class="checkbox-grid" id="safety-grid"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     COMMUNICATION
+══════════════════════════════════════════════════ -->
+<div class="section comm">
+  <div class="section-title">
+    <div class="icon-badge">💬</div>
+    Communication
+  </div>
+
+  <div class="sub-label">Communication Interventions &amp; Considerations</div>
+  <div class="checkbox-grid" id="communication-grid"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     GENERATE BUTTON
+══════════════════════════════════════════════════ -->
+<button class="btn-generate" onclick="generatePlan()">
+  ⚡ Generate Student Support Strategies
+</button>
+
+<!-- ══════════════════════════════════════════════════
+     OUTPUT
+══════════════════════════════════════════════════ -->
+<div class="section output">
+  <div class="output-header">
+    <div class="section-title" style="margin-bottom:0;border:none;padding:0">
+      <div class="icon-badge">📄</div>
+      Student Support Strategies Document
+    </div>
+    <div class="output-actions">
+      <button class="btn-copy" id="copy-btn" onclick="copyToClipboard()">
+        📋 Copy to Clipboard
+      </button>
+      <button class="btn-copy btn-pdf" id="pdf-btn" onclick="downloadPDF()">
+        ⬇️ Download PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="view-tabs" role="tablist">
+    <button class="view-tab active" id="tab-edit" role="tab" aria-selected="true" onclick="showView('edit')">✏️ Edit Text</button>
+    <button class="view-tab" id="tab-preview" role="tab" aria-selected="false" onclick="showView('preview')">👁️ Preview Document</button>
+  </div>
+
+  <textarea id="output-textarea"
+    placeholder="Complete the form above and click 'Generate Student Support Strategies' to populate this document. You can also type or paste your own Markdown here."></textarea>
+  <div id="output-preview" class="md-preview" hidden></div>
+
+  <p class="output-hint">
+    Tip: You can change the text in <strong>Edit Text</strong>. Click <strong>Preview Document</strong> to see how it will look,
+    then <strong>Download PDF</strong> to save a PDF file (it goes to your <em>Downloads</em> folder).
+  </p>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MARKDOWN LIBRARY (embedded so the app works fully offline)
+     marked v15.0.12 — https://github.com/markedjs/marked — MIT License
+══════════════════════════════════════════════════ -->
+<script>
+/**
+ * marked v15.0.12 - a markdown parser
+ * Copyright (c) 2011-2025, Christopher Jeffrey. (MIT Licensed)
+ * https://github.com/markedjs/marked
+ */
+
+/**
+ * DO NOT EDIT THIS FILE
+ * The code in this file is generated from files in ./src/
+ */
+(function(g,f){if(typeof exports=="object"&&typeof module<"u"){module.exports=f()}else if("function"==typeof define && define.amd){define("marked",f)}else {g["marked"]=f()}}(typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : this,function(){var exports={};var __exports=exports;var module={exports};
+"use strict";
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// src/marked.ts
+var marked_exports = {};
+__export(marked_exports, {
+  Hooks: () => _Hooks,
+  Lexer: () => _Lexer,
+  Marked: () => Marked,
+  Parser: () => _Parser,
+  Renderer: () => _Renderer,
+  TextRenderer: () => _TextRenderer,
+  Tokenizer: () => _Tokenizer,
+  defaults: () => _defaults,
+  getDefaults: () => _getDefaults,
+  lexer: () => lexer,
+  marked: () => marked,
+  options: () => options,
+  parse: () => parse,
+  parseInline: () => parseInline,
+  parser: () => parser,
+  setOptions: () => setOptions,
+  use: () => use,
+  walkTokens: () => walkTokens
+});
+module.exports = __toCommonJS(marked_exports);
+
+// src/defaults.ts
+function _getDefaults() {
+  return {
+    async: false,
+    breaks: false,
+    extensions: null,
+    gfm: true,
+    hooks: null,
+    pedantic: false,
+    renderer: null,
+    silent: false,
+    tokenizer: null,
+    walkTokens: null
+  };
+}
+var _defaults = _getDefaults();
+function changeDefaults(newDefaults) {
+  _defaults = newDefaults;
+}
+
+// src/rules.ts
+var noopTest = { exec: () => null };
+function edit(regex, opt = "") {
+  let source = typeof regex === "string" ? regex : regex.source;
+  const obj = {
+    replace: (name, val) => {
+      let valSource = typeof val === "string" ? val : val.source;
+      valSource = valSource.replace(other.caret, "$1");
+      source = source.replace(name, valSource);
+      return obj;
+    },
+    getRegex: () => {
+      return new RegExp(source, opt);
+    }
+  };
+  return obj;
+}
+var other = {
+  codeRemoveIndent: /^(?: {1,4}| {0,3}\t)/gm,
+  outputLinkReplace: /\\([\[\]])/g,
+  indentCodeCompensation: /^(\s+)(?:```)/,
+  beginningSpace: /^\s+/,
+  endingHash: /#$/,
+  startingSpaceChar: /^ /,
+  endingSpaceChar: / $/,
+  nonSpaceChar: /[^ ]/,
+  newLineCharGlobal: /\n/g,
+  tabCharGlobal: /\t/g,
+  multipleSpaceGlobal: /\s+/g,
+  blankLine: /^[ \t]*$/,
+  doubleBlankLine: /\n[ \t]*\n[ \t]*$/,
+  blockquoteStart: /^ {0,3}>/,
+  blockquoteSetextReplace: /\n {0,3}((?:=+|-+) *)(?=\n|$)/g,
+  blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm,
+  listReplaceTabs: /^\t+/,
+  listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g,
+  listIsTask: /^\[[ xX]\] /,
+  listReplaceTask: /^\[[ xX]\] +/,
+  anyLine: /\n.*\n/,
+  hrefBrackets: /^<(.*)>$/,
+  tableDelimiter: /[:|]/,
+  tableAlignChars: /^\||\| *$/g,
+  tableRowBlankLine: /\n[ \t]*$/,
+  tableAlignRight: /^ *-+: *$/,
+  tableAlignCenter: /^ *:-+: *$/,
+  tableAlignLeft: /^ *:-+ *$/,
+  startATag: /^<a /i,
+  endATag: /^<\/a>/i,
+  startPreScriptTag: /^<(pre|code|kbd|script)(\s|>)/i,
+  endPreScriptTag: /^<\/(pre|code|kbd|script)(\s|>)/i,
+  startAngleBracket: /^</,
+  endAngleBracket: />$/,
+  pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/,
+  unicodeAlphaNumeric: /[\p{L}\p{N}]/u,
+  escapeTest: /[&<>"']/,
+  escapeReplace: /[&<>"']/g,
+  escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,
+  escapeReplaceNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g,
+  unescapeTest: /&(#(?:\d+)|(?:#x[0-9A-Fa-f]+)|(?:\w+));?/ig,
+  caret: /(^|[^\[])\^/g,
+  percentDecode: /%25/g,
+  findPipe: /\|/g,
+  splitPipe: / \|/,
+  slashPipe: /\\\|/g,
+  carriageReturn: /\r\n|\r/g,
+  spaceLine: /^ +$/gm,
+  notSpaceStart: /^\S*/,
+  endingNewline: /\n$/,
+  listItemRegex: (bull) => new RegExp(`^( {0,3}${bull})((?:[	 ][^\\n]*)?(?:\\n|$))`),
+  nextBulletRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`),
+  hrRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`),
+  fencesBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}(?:\`\`\`|~~~)`),
+  headingBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}#`),
+  htmlBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}<(?:[a-z].*>|!--)`, "i")
+};
+var newline = /^(?:[ \t]*(?:\n|$))+/;
+var blockCode = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/;
+var fences = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/;
+var hr = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/;
+var heading = /^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/;
+var bullet = /(?:[*+-]|\d{1,9}[.)])/;
+var lheadingCore = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html|table))+?)\n {0,3}(=+|-+) *(?:\n+|$)/;
+var lheading = edit(lheadingCore).replace(/bull/g, bullet).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/\|table/g, "").getRegex();
+var lheadingGfm = edit(lheadingCore).replace(/bull/g, bullet).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex();
+var _paragraph = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/;
+var blockText = /^[^\n]+/;
+var _blockLabel = /(?!\s*\])(?:\\.|[^\[\]\\])+/;
+var def = edit(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", _blockLabel).replace("title", /(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex();
+var list = edit(/^( {0,3}bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g, bullet).getRegex();
+var _tag = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
+var _comment = /<!--(?:-?>|[\s\S]*?(?:-->|$))/;
+var html = edit(
+  "^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))",
+  "i"
+).replace("comment", _comment).replace("tag", _tag).replace("attribute", / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex();
+var paragraph = edit(_paragraph).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex();
+var blockquote = edit(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph", paragraph).getRegex();
+var blockNormal = {
+  blockquote,
+  code: blockCode,
+  def,
+  fences,
+  heading,
+  hr,
+  html,
+  lheading,
+  list,
+  newline,
+  paragraph,
+  table: noopTest,
+  text: blockText
+};
+var gfmTable = edit(
+  "^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)"
+).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex();
+var blockGfm = {
+  ...blockNormal,
+  lheading: lheadingGfm,
+  table: gfmTable,
+  paragraph: edit(_paragraph).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("table", gfmTable).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex()
+};
+var blockPedantic = {
+  ...blockNormal,
+  html: edit(
+    `^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))`
+  ).replace("comment", _comment).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),
+  def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,
+  heading: /^(#{1,6})(.*)(?:\n+|$)/,
+  fences: noopTest,
+  // fences not supported
+  lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,
+  paragraph: edit(_paragraph).replace("hr", hr).replace("heading", " *#{1,6} *[^\n]").replace("lheading", lheading).replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").getRegex()
+};
+var escape = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/;
+var inlineCode = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/;
+var br = /^( {2,}|\\)\n(?!\s*$)/;
+var inlineText = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/;
+var _punctuation = /[\p{P}\p{S}]/u;
+var _punctuationOrSpace = /[\s\p{P}\p{S}]/u;
+var _notPunctuationOrSpace = /[^\s\p{P}\p{S}]/u;
+var punctuation = edit(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, _punctuationOrSpace).getRegex();
+var _punctuationGfmStrongEm = /(?!~)[\p{P}\p{S}]/u;
+var _punctuationOrSpaceGfmStrongEm = /(?!~)[\s\p{P}\p{S}]/u;
+var _notPunctuationOrSpaceGfmStrongEm = /(?:[^\s\p{P}\p{S}]|~)/u;
+var blockSkip = /\[[^[\]]*?\]\((?:\\.|[^\\\(\)]|\((?:\\.|[^\\\(\)])*\))*\)|`[^`]*?`|<[^<>]*?>/g;
+var emStrongLDelimCore = /^(?:\*+(?:((?!\*)punct)|[^\s*]))|^_+(?:((?!_)punct)|([^\s_]))/;
+var emStrongLDelim = edit(emStrongLDelimCore, "u").replace(/punct/g, _punctuation).getRegex();
+var emStrongLDelimGfm = edit(emStrongLDelimCore, "u").replace(/punct/g, _punctuationGfmStrongEm).getRegex();
+var emStrongRDelimAstCore = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)";
+var emStrongRDelimAst = edit(emStrongRDelimAstCore, "gu").replace(/notPunctSpace/g, _notPunctuationOrSpace).replace(/punctSpace/g, _punctuationOrSpace).replace(/punct/g, _punctuation).getRegex();
+var emStrongRDelimAstGfm = edit(emStrongRDelimAstCore, "gu").replace(/notPunctSpace/g, _notPunctuationOrSpaceGfmStrongEm).replace(/punctSpace/g, _punctuationOrSpaceGfmStrongEm).replace(/punct/g, _punctuationGfmStrongEm).getRegex();
+var emStrongRDelimUnd = edit(
+  "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)",
+  "gu"
+).replace(/notPunctSpace/g, _notPunctuationOrSpace).replace(/punctSpace/g, _punctuationOrSpace).replace(/punct/g, _punctuation).getRegex();
+var anyPunctuation = edit(/\\(punct)/, "gu").replace(/punct/g, _punctuation).getRegex();
+var autolink = edit(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex();
+var _inlineComment = edit(_comment).replace("(?:-->|$)", "-->").getRegex();
+var tag = edit(
+  "^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>"
+).replace("comment", _inlineComment).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex();
+var _inlineLabel = /(?:\[(?:\\.|[^\[\]\\])*\]|\\.|`[^`]*`|[^\[\]\\`])*?/;
+var link = edit(/^!?\[(label)\]\(\s*(href)(?:(?:[ \t]*(?:\n[ \t]*)?)(title))?\s*\)/).replace("label", _inlineLabel).replace("href", /<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]*/).replace("title", /"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex();
+var reflink = edit(/^!?\[(label)\]\[(ref)\]/).replace("label", _inlineLabel).replace("ref", _blockLabel).getRegex();
+var nolink = edit(/^!?\[(ref)\](?:\[\])?/).replace("ref", _blockLabel).getRegex();
+var reflinkSearch = edit("reflink|nolink(?!\\()", "g").replace("reflink", reflink).replace("nolink", nolink).getRegex();
+var inlineNormal = {
+  _backpedal: noopTest,
+  // only used for GFM url
+  anyPunctuation,
+  autolink,
+  blockSkip,
+  br,
+  code: inlineCode,
+  del: noopTest,
+  emStrongLDelim,
+  emStrongRDelimAst,
+  emStrongRDelimUnd,
+  escape,
+  link,
+  nolink,
+  punctuation,
+  reflink,
+  reflinkSearch,
+  tag,
+  text: inlineText,
+  url: noopTest
+};
+var inlinePedantic = {
+  ...inlineNormal,
+  link: edit(/^!?\[(label)\]\((.*?)\)/).replace("label", _inlineLabel).getRegex(),
+  reflink: edit(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", _inlineLabel).getRegex()
+};
+var inlineGfm = {
+  ...inlineNormal,
+  emStrongRDelimAst: emStrongRDelimAstGfm,
+  emStrongLDelim: emStrongLDelimGfm,
+  url: edit(/^((?:ftp|https?):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/, "i").replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),
+  _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,
+  del: /^(~~?)(?=[^\s~])((?:\\.|[^\\])*?(?:\\.|[^\s~\\]))\1(?=[^~]|$)/,
+  text: /^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|https?:\/\/|ftp:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/
+};
+var inlineBreaks = {
+  ...inlineGfm,
+  br: edit(br).replace("{2,}", "*").getRegex(),
+  text: edit(inlineGfm.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex()
+};
+var block = {
+  normal: blockNormal,
+  gfm: blockGfm,
+  pedantic: blockPedantic
+};
+var inline = {
+  normal: inlineNormal,
+  gfm: inlineGfm,
+  breaks: inlineBreaks,
+  pedantic: inlinePedantic
+};
+
+// src/helpers.ts
+var escapeReplacements = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+};
+var getEscapeReplacement = (ch) => escapeReplacements[ch];
+function escape2(html2, encode) {
+  if (encode) {
+    if (other.escapeTest.test(html2)) {
+      return html2.replace(other.escapeReplace, getEscapeReplacement);
+    }
+  } else {
+    if (other.escapeTestNoEncode.test(html2)) {
+      return html2.replace(other.escapeReplaceNoEncode, getEscapeReplacement);
+    }
+  }
+  return html2;
+}
+function cleanUrl(href) {
+  try {
+    href = encodeURI(href).replace(other.percentDecode, "%");
+  } catch {
+    return null;
+  }
+  return href;
+}
+function splitCells(tableRow, count) {
+  const row = tableRow.replace(other.findPipe, (match, offset, str) => {
+    let escaped = false;
+    let curr = offset;
+    while (--curr >= 0 && str[curr] === "\\") escaped = !escaped;
+    if (escaped) {
+      return "|";
+    } else {
+      return " |";
+    }
+  }), cells = row.split(other.splitPipe);
+  let i = 0;
+  if (!cells[0].trim()) {
+    cells.shift();
+  }
+  if (cells.length > 0 && !cells.at(-1)?.trim()) {
+    cells.pop();
+  }
+  if (count) {
+    if (cells.length > count) {
+      cells.splice(count);
+    } else {
+      while (cells.length < count) cells.push("");
+    }
+  }
+  for (; i < cells.length; i++) {
+    cells[i] = cells[i].trim().replace(other.slashPipe, "|");
+  }
+  return cells;
+}
+function rtrim(str, c, invert) {
+  const l = str.length;
+  if (l === 0) {
+    return "";
+  }
+  let suffLen = 0;
+  while (suffLen < l) {
+    const currChar = str.charAt(l - suffLen - 1);
+    if (currChar === c && !invert) {
+      suffLen++;
+    } else if (currChar !== c && invert) {
+      suffLen++;
+    } else {
+      break;
+    }
+  }
+  return str.slice(0, l - suffLen);
+}
+function findClosingBracket(str, b) {
+  if (str.indexOf(b[1]) === -1) {
+    return -1;
+  }
+  let level = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === "\\") {
+      i++;
+    } else if (str[i] === b[0]) {
+      level++;
+    } else if (str[i] === b[1]) {
+      level--;
+      if (level < 0) {
+        return i;
+      }
+    }
+  }
+  if (level > 0) {
+    return -2;
+  }
+  return -1;
+}
+
+// src/Tokenizer.ts
+function outputLink(cap, link2, raw, lexer2, rules) {
+  const href = link2.href;
+  const title = link2.title || null;
+  const text = cap[1].replace(rules.other.outputLinkReplace, "$1");
+  lexer2.state.inLink = true;
+  const token = {
+    type: cap[0].charAt(0) === "!" ? "image" : "link",
+    raw,
+    href,
+    title,
+    text,
+    tokens: lexer2.inlineTokens(text)
+  };
+  lexer2.state.inLink = false;
+  return token;
+}
+function indentCodeCompensation(raw, text, rules) {
+  const matchIndentToCode = raw.match(rules.other.indentCodeCompensation);
+  if (matchIndentToCode === null) {
+    return text;
+  }
+  const indentToCode = matchIndentToCode[1];
+  return text.split("\n").map((node) => {
+    const matchIndentInNode = node.match(rules.other.beginningSpace);
+    if (matchIndentInNode === null) {
+      return node;
+    }
+    const [indentInNode] = matchIndentInNode;
+    if (indentInNode.length >= indentToCode.length) {
+      return node.slice(indentToCode.length);
+    }
+    return node;
+  }).join("\n");
+}
+var _Tokenizer = class {
+  options;
+  rules;
+  // set by the lexer
+  lexer;
+  // set by the lexer
+  constructor(options2) {
+    this.options = options2 || _defaults;
+  }
+  space(src) {
+    const cap = this.rules.block.newline.exec(src);
+    if (cap && cap[0].length > 0) {
+      return {
+        type: "space",
+        raw: cap[0]
+      };
+    }
+  }
+  code(src) {
+    const cap = this.rules.block.code.exec(src);
+    if (cap) {
+      const text = cap[0].replace(this.rules.other.codeRemoveIndent, "");
+      return {
+        type: "code",
+        raw: cap[0],
+        codeBlockStyle: "indented",
+        text: !this.options.pedantic ? rtrim(text, "\n") : text
+      };
+    }
+  }
+  fences(src) {
+    const cap = this.rules.block.fences.exec(src);
+    if (cap) {
+      const raw = cap[0];
+      const text = indentCodeCompensation(raw, cap[3] || "", this.rules);
+      return {
+        type: "code",
+        raw,
+        lang: cap[2] ? cap[2].trim().replace(this.rules.inline.anyPunctuation, "$1") : cap[2],
+        text
+      };
+    }
+  }
+  heading(src) {
+    const cap = this.rules.block.heading.exec(src);
+    if (cap) {
+      let text = cap[2].trim();
+      if (this.rules.other.endingHash.test(text)) {
+        const trimmed = rtrim(text, "#");
+        if (this.options.pedantic) {
+          text = trimmed.trim();
+        } else if (!trimmed || this.rules.other.endingSpaceChar.test(trimmed)) {
+          text = trimmed.trim();
+        }
+      }
+      return {
+        type: "heading",
+        raw: cap[0],
+        depth: cap[1].length,
+        text,
+        tokens: this.lexer.inline(text)
+      };
+    }
+  }
+  hr(src) {
+    const cap = this.rules.block.hr.exec(src);
+    if (cap) {
+      return {
+        type: "hr",
+        raw: rtrim(cap[0], "\n")
+      };
+    }
+  }
+  blockquote(src) {
+    const cap = this.rules.block.blockquote.exec(src);
+    if (cap) {
+      let lines = rtrim(cap[0], "\n").split("\n");
+      let raw = "";
+      let text = "";
+      const tokens = [];
+      while (lines.length > 0) {
+        let inBlockquote = false;
+        const currentLines = [];
+        let i;
+        for (i = 0; i < lines.length; i++) {
+          if (this.rules.other.blockquoteStart.test(lines[i])) {
+            currentLines.push(lines[i]);
+            inBlockquote = true;
+          } else if (!inBlockquote) {
+            currentLines.push(lines[i]);
+          } else {
+            break;
+          }
+        }
+        lines = lines.slice(i);
+        const currentRaw = currentLines.join("\n");
+        const currentText = currentRaw.replace(this.rules.other.blockquoteSetextReplace, "\n    $1").replace(this.rules.other.blockquoteSetextReplace2, "");
+        raw = raw ? `${raw}
+${currentRaw}` : currentRaw;
+        text = text ? `${text}
+${currentText}` : currentText;
+        const top = this.lexer.state.top;
+        this.lexer.state.top = true;
+        this.lexer.blockTokens(currentText, tokens, true);
+        this.lexer.state.top = top;
+        if (lines.length === 0) {
+          break;
+        }
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "code") {
+          break;
+        } else if (lastToken?.type === "blockquote") {
+          const oldToken = lastToken;
+          const newText = oldToken.raw + "\n" + lines.join("\n");
+          const newToken = this.blockquote(newText);
+          tokens[tokens.length - 1] = newToken;
+          raw = raw.substring(0, raw.length - oldToken.raw.length) + newToken.raw;
+          text = text.substring(0, text.length - oldToken.text.length) + newToken.text;
+          break;
+        } else if (lastToken?.type === "list") {
+          const oldToken = lastToken;
+          const newText = oldToken.raw + "\n" + lines.join("\n");
+          const newToken = this.list(newText);
+          tokens[tokens.length - 1] = newToken;
+          raw = raw.substring(0, raw.length - lastToken.raw.length) + newToken.raw;
+          text = text.substring(0, text.length - oldToken.raw.length) + newToken.raw;
+          lines = newText.substring(tokens.at(-1).raw.length).split("\n");
+          continue;
+        }
+      }
+      return {
+        type: "blockquote",
+        raw,
+        tokens,
+        text
+      };
+    }
+  }
+  list(src) {
+    let cap = this.rules.block.list.exec(src);
+    if (cap) {
+      let bull = cap[1].trim();
+      const isordered = bull.length > 1;
+      const list2 = {
+        type: "list",
+        raw: "",
+        ordered: isordered,
+        start: isordered ? +bull.slice(0, -1) : "",
+        loose: false,
+        items: []
+      };
+      bull = isordered ? `\\d{1,9}\\${bull.slice(-1)}` : `\\${bull}`;
+      if (this.options.pedantic) {
+        bull = isordered ? bull : "[*+-]";
+      }
+      const itemRegex = this.rules.other.listItemRegex(bull);
+      let endsWithBlankLine = false;
+      while (src) {
+        let endEarly = false;
+        let raw = "";
+        let itemContents = "";
+        if (!(cap = itemRegex.exec(src))) {
+          break;
+        }
+        if (this.rules.block.hr.test(src)) {
+          break;
+        }
+        raw = cap[0];
+        src = src.substring(raw.length);
+        let line = cap[2].split("\n", 1)[0].replace(this.rules.other.listReplaceTabs, (t) => " ".repeat(3 * t.length));
+        let nextLine = src.split("\n", 1)[0];
+        let blankLine = !line.trim();
+        let indent = 0;
+        if (this.options.pedantic) {
+          indent = 2;
+          itemContents = line.trimStart();
+        } else if (blankLine) {
+          indent = cap[1].length + 1;
+        } else {
+          indent = cap[2].search(this.rules.other.nonSpaceChar);
+          indent = indent > 4 ? 1 : indent;
+          itemContents = line.slice(indent);
+          indent += cap[1].length;
+        }
+        if (blankLine && this.rules.other.blankLine.test(nextLine)) {
+          raw += nextLine + "\n";
+          src = src.substring(nextLine.length + 1);
+          endEarly = true;
+        }
+        if (!endEarly) {
+          const nextBulletRegex = this.rules.other.nextBulletRegex(indent);
+          const hrRegex = this.rules.other.hrRegex(indent);
+          const fencesBeginRegex = this.rules.other.fencesBeginRegex(indent);
+          const headingBeginRegex = this.rules.other.headingBeginRegex(indent);
+          const htmlBeginRegex = this.rules.other.htmlBeginRegex(indent);
+          while (src) {
+            const rawLine = src.split("\n", 1)[0];
+            let nextLineWithoutTabs;
+            nextLine = rawLine;
+            if (this.options.pedantic) {
+              nextLine = nextLine.replace(this.rules.other.listReplaceNesting, "  ");
+              nextLineWithoutTabs = nextLine;
+            } else {
+              nextLineWithoutTabs = nextLine.replace(this.rules.other.tabCharGlobal, "    ");
+            }
+            if (fencesBeginRegex.test(nextLine)) {
+              break;
+            }
+            if (headingBeginRegex.test(nextLine)) {
+              break;
+            }
+            if (htmlBeginRegex.test(nextLine)) {
+              break;
+            }
+            if (nextBulletRegex.test(nextLine)) {
+              break;
+            }
+            if (hrRegex.test(nextLine)) {
+              break;
+            }
+            if (nextLineWithoutTabs.search(this.rules.other.nonSpaceChar) >= indent || !nextLine.trim()) {
+              itemContents += "\n" + nextLineWithoutTabs.slice(indent);
+            } else {
+              if (blankLine) {
+                break;
+              }
+              if (line.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4) {
+                break;
+              }
+              if (fencesBeginRegex.test(line)) {
+                break;
+              }
+              if (headingBeginRegex.test(line)) {
+                break;
+              }
+              if (hrRegex.test(line)) {
+                break;
+              }
+              itemContents += "\n" + nextLine;
+            }
+            if (!blankLine && !nextLine.trim()) {
+              blankLine = true;
+            }
+            raw += rawLine + "\n";
+            src = src.substring(rawLine.length + 1);
+            line = nextLineWithoutTabs.slice(indent);
+          }
+        }
+        if (!list2.loose) {
+          if (endsWithBlankLine) {
+            list2.loose = true;
+          } else if (this.rules.other.doubleBlankLine.test(raw)) {
+            endsWithBlankLine = true;
+          }
+        }
+        let istask = null;
+        let ischecked;
+        if (this.options.gfm) {
+          istask = this.rules.other.listIsTask.exec(itemContents);
+          if (istask) {
+            ischecked = istask[0] !== "[ ] ";
+            itemContents = itemContents.replace(this.rules.other.listReplaceTask, "");
+          }
+        }
+        list2.items.push({
+          type: "list_item",
+          raw,
+          task: !!istask,
+          checked: ischecked,
+          loose: false,
+          text: itemContents,
+          tokens: []
+        });
+        list2.raw += raw;
+      }
+      const lastItem = list2.items.at(-1);
+      if (lastItem) {
+        lastItem.raw = lastItem.raw.trimEnd();
+        lastItem.text = lastItem.text.trimEnd();
+      } else {
+        return;
+      }
+      list2.raw = list2.raw.trimEnd();
+      for (let i = 0; i < list2.items.length; i++) {
+        this.lexer.state.top = false;
+        list2.items[i].tokens = this.lexer.blockTokens(list2.items[i].text, []);
+        if (!list2.loose) {
+          const spacers = list2.items[i].tokens.filter((t) => t.type === "space");
+          const hasMultipleLineBreaks = spacers.length > 0 && spacers.some((t) => this.rules.other.anyLine.test(t.raw));
+          list2.loose = hasMultipleLineBreaks;
+        }
+      }
+      if (list2.loose) {
+        for (let i = 0; i < list2.items.length; i++) {
+          list2.items[i].loose = true;
+        }
+      }
+      return list2;
+    }
+  }
+  html(src) {
+    const cap = this.rules.block.html.exec(src);
+    if (cap) {
+      const token = {
+        type: "html",
+        block: true,
+        raw: cap[0],
+        pre: cap[1] === "pre" || cap[1] === "script" || cap[1] === "style",
+        text: cap[0]
+      };
+      return token;
+    }
+  }
+  def(src) {
+    const cap = this.rules.block.def.exec(src);
+    if (cap) {
+      const tag2 = cap[1].toLowerCase().replace(this.rules.other.multipleSpaceGlobal, " ");
+      const href = cap[2] ? cap[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "";
+      const title = cap[3] ? cap[3].substring(1, cap[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : cap[3];
+      return {
+        type: "def",
+        tag: tag2,
+        raw: cap[0],
+        href,
+        title
+      };
+    }
+  }
+  table(src) {
+    const cap = this.rules.block.table.exec(src);
+    if (!cap) {
+      return;
+    }
+    if (!this.rules.other.tableDelimiter.test(cap[2])) {
+      return;
+    }
+    const headers = splitCells(cap[1]);
+    const aligns = cap[2].replace(this.rules.other.tableAlignChars, "").split("|");
+    const rows = cap[3]?.trim() ? cap[3].replace(this.rules.other.tableRowBlankLine, "").split("\n") : [];
+    const item = {
+      type: "table",
+      raw: cap[0],
+      header: [],
+      align: [],
+      rows: []
+    };
+    if (headers.length !== aligns.length) {
+      return;
+    }
+    for (const align of aligns) {
+      if (this.rules.other.tableAlignRight.test(align)) {
+        item.align.push("right");
+      } else if (this.rules.other.tableAlignCenter.test(align)) {
+        item.align.push("center");
+      } else if (this.rules.other.tableAlignLeft.test(align)) {
+        item.align.push("left");
+      } else {
+        item.align.push(null);
+      }
+    }
+    for (let i = 0; i < headers.length; i++) {
+      item.header.push({
+        text: headers[i],
+        tokens: this.lexer.inline(headers[i]),
+        header: true,
+        align: item.align[i]
+      });
+    }
+    for (const row of rows) {
+      item.rows.push(splitCells(row, item.header.length).map((cell, i) => {
+        return {
+          text: cell,
+          tokens: this.lexer.inline(cell),
+          header: false,
+          align: item.align[i]
+        };
+      }));
+    }
+    return item;
+  }
+  lheading(src) {
+    const cap = this.rules.block.lheading.exec(src);
+    if (cap) {
+      return {
+        type: "heading",
+        raw: cap[0],
+        depth: cap[2].charAt(0) === "=" ? 1 : 2,
+        text: cap[1],
+        tokens: this.lexer.inline(cap[1])
+      };
+    }
+  }
+  paragraph(src) {
+    const cap = this.rules.block.paragraph.exec(src);
+    if (cap) {
+      const text = cap[1].charAt(cap[1].length - 1) === "\n" ? cap[1].slice(0, -1) : cap[1];
+      return {
+        type: "paragraph",
+        raw: cap[0],
+        text,
+        tokens: this.lexer.inline(text)
+      };
+    }
+  }
+  text(src) {
+    const cap = this.rules.block.text.exec(src);
+    if (cap) {
+      return {
+        type: "text",
+        raw: cap[0],
+        text: cap[0],
+        tokens: this.lexer.inline(cap[0])
+      };
+    }
+  }
+  escape(src) {
+    const cap = this.rules.inline.escape.exec(src);
+    if (cap) {
+      return {
+        type: "escape",
+        raw: cap[0],
+        text: cap[1]
+      };
+    }
+  }
+  tag(src) {
+    const cap = this.rules.inline.tag.exec(src);
+    if (cap) {
+      if (!this.lexer.state.inLink && this.rules.other.startATag.test(cap[0])) {
+        this.lexer.state.inLink = true;
+      } else if (this.lexer.state.inLink && this.rules.other.endATag.test(cap[0])) {
+        this.lexer.state.inLink = false;
+      }
+      if (!this.lexer.state.inRawBlock && this.rules.other.startPreScriptTag.test(cap[0])) {
+        this.lexer.state.inRawBlock = true;
+      } else if (this.lexer.state.inRawBlock && this.rules.other.endPreScriptTag.test(cap[0])) {
+        this.lexer.state.inRawBlock = false;
+      }
+      return {
+        type: "html",
+        raw: cap[0],
+        inLink: this.lexer.state.inLink,
+        inRawBlock: this.lexer.state.inRawBlock,
+        block: false,
+        text: cap[0]
+      };
+    }
+  }
+  link(src) {
+    const cap = this.rules.inline.link.exec(src);
+    if (cap) {
+      const trimmedUrl = cap[2].trim();
+      if (!this.options.pedantic && this.rules.other.startAngleBracket.test(trimmedUrl)) {
+        if (!this.rules.other.endAngleBracket.test(trimmedUrl)) {
+          return;
+        }
+        const rtrimSlash = rtrim(trimmedUrl.slice(0, -1), "\\");
+        if ((trimmedUrl.length - rtrimSlash.length) % 2 === 0) {
+          return;
+        }
+      } else {
+        const lastParenIndex = findClosingBracket(cap[2], "()");
+        if (lastParenIndex === -2) {
+          return;
+        }
+        if (lastParenIndex > -1) {
+          const start = cap[0].indexOf("!") === 0 ? 5 : 4;
+          const linkLen = start + cap[1].length + lastParenIndex;
+          cap[2] = cap[2].substring(0, lastParenIndex);
+          cap[0] = cap[0].substring(0, linkLen).trim();
+          cap[3] = "";
+        }
+      }
+      let href = cap[2];
+      let title = "";
+      if (this.options.pedantic) {
+        const link2 = this.rules.other.pedanticHrefTitle.exec(href);
+        if (link2) {
+          href = link2[1];
+          title = link2[3];
+        }
+      } else {
+        title = cap[3] ? cap[3].slice(1, -1) : "";
+      }
+      href = href.trim();
+      if (this.rules.other.startAngleBracket.test(href)) {
+        if (this.options.pedantic && !this.rules.other.endAngleBracket.test(trimmedUrl)) {
+          href = href.slice(1);
+        } else {
+          href = href.slice(1, -1);
+        }
+      }
+      return outputLink(cap, {
+        href: href ? href.replace(this.rules.inline.anyPunctuation, "$1") : href,
+        title: title ? title.replace(this.rules.inline.anyPunctuation, "$1") : title
+      }, cap[0], this.lexer, this.rules);
+    }
+  }
+  reflink(src, links) {
+    let cap;
+    if ((cap = this.rules.inline.reflink.exec(src)) || (cap = this.rules.inline.nolink.exec(src))) {
+      const linkString = (cap[2] || cap[1]).replace(this.rules.other.multipleSpaceGlobal, " ");
+      const link2 = links[linkString.toLowerCase()];
+      if (!link2) {
+        const text = cap[0].charAt(0);
+        return {
+          type: "text",
+          raw: text,
+          text
+        };
+      }
+      return outputLink(cap, link2, cap[0], this.lexer, this.rules);
+    }
+  }
+  emStrong(src, maskedSrc, prevChar = "") {
+    let match = this.rules.inline.emStrongLDelim.exec(src);
+    if (!match) return;
+    if (match[3] && prevChar.match(this.rules.other.unicodeAlphaNumeric)) return;
+    const nextChar = match[1] || match[2] || "";
+    if (!nextChar || !prevChar || this.rules.inline.punctuation.exec(prevChar)) {
+      const lLength = [...match[0]].length - 1;
+      let rDelim, rLength, delimTotal = lLength, midDelimTotal = 0;
+      const endReg = match[0][0] === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd;
+      endReg.lastIndex = 0;
+      maskedSrc = maskedSrc.slice(-1 * src.length + lLength);
+      while ((match = endReg.exec(maskedSrc)) != null) {
+        rDelim = match[1] || match[2] || match[3] || match[4] || match[5] || match[6];
+        if (!rDelim) continue;
+        rLength = [...rDelim].length;
+        if (match[3] || match[4]) {
+          delimTotal += rLength;
+          continue;
+        } else if (match[5] || match[6]) {
+          if (lLength % 3 && !((lLength + rLength) % 3)) {
+            midDelimTotal += rLength;
+            continue;
+          }
+        }
+        delimTotal -= rLength;
+        if (delimTotal > 0) continue;
+        rLength = Math.min(rLength, rLength + delimTotal + midDelimTotal);
+        const lastCharLength = [...match[0]][0].length;
+        const raw = src.slice(0, lLength + match.index + lastCharLength + rLength);
+        if (Math.min(lLength, rLength) % 2) {
+          const text2 = raw.slice(1, -1);
+          return {
+            type: "em",
+            raw,
+            text: text2,
+            tokens: this.lexer.inlineTokens(text2)
+          };
+        }
+        const text = raw.slice(2, -2);
+        return {
+          type: "strong",
+          raw,
+          text,
+          tokens: this.lexer.inlineTokens(text)
+        };
+      }
+    }
+  }
+  codespan(src) {
+    const cap = this.rules.inline.code.exec(src);
+    if (cap) {
+      let text = cap[2].replace(this.rules.other.newLineCharGlobal, " ");
+      const hasNonSpaceChars = this.rules.other.nonSpaceChar.test(text);
+      const hasSpaceCharsOnBothEnds = this.rules.other.startingSpaceChar.test(text) && this.rules.other.endingSpaceChar.test(text);
+      if (hasNonSpaceChars && hasSpaceCharsOnBothEnds) {
+        text = text.substring(1, text.length - 1);
+      }
+      return {
+        type: "codespan",
+        raw: cap[0],
+        text
+      };
+    }
+  }
+  br(src) {
+    const cap = this.rules.inline.br.exec(src);
+    if (cap) {
+      return {
+        type: "br",
+        raw: cap[0]
+      };
+    }
+  }
+  del(src) {
+    const cap = this.rules.inline.del.exec(src);
+    if (cap) {
+      return {
+        type: "del",
+        raw: cap[0],
+        text: cap[2],
+        tokens: this.lexer.inlineTokens(cap[2])
+      };
+    }
+  }
+  autolink(src) {
+    const cap = this.rules.inline.autolink.exec(src);
+    if (cap) {
+      let text, href;
+      if (cap[2] === "@") {
+        text = cap[1];
+        href = "mailto:" + text;
+      } else {
+        text = cap[1];
+        href = text;
+      }
+      return {
+        type: "link",
+        raw: cap[0],
+        text,
+        href,
+        tokens: [
+          {
+            type: "text",
+            raw: text,
+            text
+          }
+        ]
+      };
+    }
+  }
+  url(src) {
+    let cap;
+    if (cap = this.rules.inline.url.exec(src)) {
+      let text, href;
+      if (cap[2] === "@") {
+        text = cap[0];
+        href = "mailto:" + text;
+      } else {
+        let prevCapZero;
+        do {
+          prevCapZero = cap[0];
+          cap[0] = this.rules.inline._backpedal.exec(cap[0])?.[0] ?? "";
+        } while (prevCapZero !== cap[0]);
+        text = cap[0];
+        if (cap[1] === "www.") {
+          href = "http://" + cap[0];
+        } else {
+          href = cap[0];
+        }
+      }
+      return {
+        type: "link",
+        raw: cap[0],
+        text,
+        href,
+        tokens: [
+          {
+            type: "text",
+            raw: text,
+            text
+          }
+        ]
+      };
+    }
+  }
+  inlineText(src) {
+    const cap = this.rules.inline.text.exec(src);
+    if (cap) {
+      const escaped = this.lexer.state.inRawBlock;
+      return {
+        type: "text",
+        raw: cap[0],
+        text: cap[0],
+        escaped
+      };
+    }
+  }
+};
+
+// src/Lexer.ts
+var _Lexer = class __Lexer {
+  tokens;
+  options;
+  state;
+  tokenizer;
+  inlineQueue;
+  constructor(options2) {
+    this.tokens = [];
+    this.tokens.links = /* @__PURE__ */ Object.create(null);
+    this.options = options2 || _defaults;
+    this.options.tokenizer = this.options.tokenizer || new _Tokenizer();
+    this.tokenizer = this.options.tokenizer;
+    this.tokenizer.options = this.options;
+    this.tokenizer.lexer = this;
+    this.inlineQueue = [];
+    this.state = {
+      inLink: false,
+      inRawBlock: false,
+      top: true
+    };
+    const rules = {
+      other,
+      block: block.normal,
+      inline: inline.normal
+    };
+    if (this.options.pedantic) {
+      rules.block = block.pedantic;
+      rules.inline = inline.pedantic;
+    } else if (this.options.gfm) {
+      rules.block = block.gfm;
+      if (this.options.breaks) {
+        rules.inline = inline.breaks;
+      } else {
+        rules.inline = inline.gfm;
+      }
+    }
+    this.tokenizer.rules = rules;
+  }
+  /**
+   * Expose Rules
+   */
+  static get rules() {
+    return {
+      block,
+      inline
+    };
+  }
+  /**
+   * Static Lex Method
+   */
+  static lex(src, options2) {
+    const lexer2 = new __Lexer(options2);
+    return lexer2.lex(src);
+  }
+  /**
+   * Static Lex Inline Method
+   */
+  static lexInline(src, options2) {
+    const lexer2 = new __Lexer(options2);
+    return lexer2.inlineTokens(src);
+  }
+  /**
+   * Preprocessing
+   */
+  lex(src) {
+    src = src.replace(other.carriageReturn, "\n");
+    this.blockTokens(src, this.tokens);
+    for (let i = 0; i < this.inlineQueue.length; i++) {
+      const next = this.inlineQueue[i];
+      this.inlineTokens(next.src, next.tokens);
+    }
+    this.inlineQueue = [];
+    return this.tokens;
+  }
+  blockTokens(src, tokens = [], lastParagraphClipped = false) {
+    if (this.options.pedantic) {
+      src = src.replace(other.tabCharGlobal, "    ").replace(other.spaceLine, "");
+    }
+    while (src) {
+      let token;
+      if (this.options.extensions?.block?.some((extTokenizer) => {
+        if (token = extTokenizer.call({ lexer: this }, src, tokens)) {
+          src = src.substring(token.raw.length);
+          tokens.push(token);
+          return true;
+        }
+        return false;
+      })) {
+        continue;
+      }
+      if (token = this.tokenizer.space(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (token.raw.length === 1 && lastToken !== void 0) {
+          lastToken.raw += "\n";
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (token = this.tokenizer.code(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "paragraph" || lastToken?.type === "text") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.text;
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (token = this.tokenizer.fences(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.heading(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.hr(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.blockquote(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.list(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.html(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.def(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "paragraph" || lastToken?.type === "text") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.raw;
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else if (!this.tokens.links[token.tag]) {
+          this.tokens.links[token.tag] = {
+            href: token.href,
+            title: token.title
+          };
+        }
+        continue;
+      }
+      if (token = this.tokenizer.table(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.lheading(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      let cutSrc = src;
+      if (this.options.extensions?.startBlock) {
+        let startIndex = Infinity;
+        const tempSrc = src.slice(1);
+        let tempStart;
+        this.options.extensions.startBlock.forEach((getStartIndex) => {
+          tempStart = getStartIndex.call({ lexer: this }, tempSrc);
+          if (typeof tempStart === "number" && tempStart >= 0) {
+            startIndex = Math.min(startIndex, tempStart);
+          }
+        });
+        if (startIndex < Infinity && startIndex >= 0) {
+          cutSrc = src.substring(0, startIndex + 1);
+        }
+      }
+      if (this.state.top && (token = this.tokenizer.paragraph(cutSrc))) {
+        const lastToken = tokens.at(-1);
+        if (lastParagraphClipped && lastToken?.type === "paragraph") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.text;
+          this.inlineQueue.pop();
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else {
+          tokens.push(token);
+        }
+        lastParagraphClipped = cutSrc.length !== src.length;
+        src = src.substring(token.raw.length);
+        continue;
+      }
+      if (token = this.tokenizer.text(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "text") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.text;
+          this.inlineQueue.pop();
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (src) {
+        const errMsg = "Infinite loop on byte: " + src.charCodeAt(0);
+        if (this.options.silent) {
+          console.error(errMsg);
+          break;
+        } else {
+          throw new Error(errMsg);
+        }
+      }
+    }
+    this.state.top = true;
+    return tokens;
+  }
+  inline(src, tokens = []) {
+    this.inlineQueue.push({ src, tokens });
+    return tokens;
+  }
+  /**
+   * Lexing/Compiling
+   */
+  inlineTokens(src, tokens = []) {
+    let maskedSrc = src;
+    let match = null;
+    if (this.tokens.links) {
+      const links = Object.keys(this.tokens.links);
+      if (links.length > 0) {
+        while ((match = this.tokenizer.rules.inline.reflinkSearch.exec(maskedSrc)) != null) {
+          if (links.includes(match[0].slice(match[0].lastIndexOf("[") + 1, -1))) {
+            maskedSrc = maskedSrc.slice(0, match.index) + "[" + "a".repeat(match[0].length - 2) + "]" + maskedSrc.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex);
+          }
+        }
+      }
+    }
+    while ((match = this.tokenizer.rules.inline.anyPunctuation.exec(maskedSrc)) != null) {
+      maskedSrc = maskedSrc.slice(0, match.index) + "++" + maskedSrc.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);
+    }
+    while ((match = this.tokenizer.rules.inline.blockSkip.exec(maskedSrc)) != null) {
+      maskedSrc = maskedSrc.slice(0, match.index) + "[" + "a".repeat(match[0].length - 2) + "]" + maskedSrc.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);
+    }
+    let keepPrevChar = false;
+    let prevChar = "";
+    while (src) {
+      if (!keepPrevChar) {
+        prevChar = "";
+      }
+      keepPrevChar = false;
+      let token;
+      if (this.options.extensions?.inline?.some((extTokenizer) => {
+        if (token = extTokenizer.call({ lexer: this }, src, tokens)) {
+          src = src.substring(token.raw.length);
+          tokens.push(token);
+          return true;
+        }
+        return false;
+      })) {
+        continue;
+      }
+      if (token = this.tokenizer.escape(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.tag(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.link(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.reflink(src, this.tokens.links)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (token.type === "text" && lastToken?.type === "text") {
+          lastToken.raw += token.raw;
+          lastToken.text += token.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (token = this.tokenizer.emStrong(src, maskedSrc, prevChar)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.codespan(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.br(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.del(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.autolink(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (!this.state.inLink && (token = this.tokenizer.url(src))) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      let cutSrc = src;
+      if (this.options.extensions?.startInline) {
+        let startIndex = Infinity;
+        const tempSrc = src.slice(1);
+        let tempStart;
+        this.options.extensions.startInline.forEach((getStartIndex) => {
+          tempStart = getStartIndex.call({ lexer: this }, tempSrc);
+          if (typeof tempStart === "number" && tempStart >= 0) {
+            startIndex = Math.min(startIndex, tempStart);
+          }
+        });
+        if (startIndex < Infinity && startIndex >= 0) {
+          cutSrc = src.substring(0, startIndex + 1);
+        }
+      }
+      if (token = this.tokenizer.inlineText(cutSrc)) {
+        src = src.substring(token.raw.length);
+        if (token.raw.slice(-1) !== "_") {
+          prevChar = token.raw.slice(-1);
+        }
+        keepPrevChar = true;
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "text") {
+          lastToken.raw += token.raw;
+          lastToken.text += token.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (src) {
+        const errMsg = "Infinite loop on byte: " + src.charCodeAt(0);
+        if (this.options.silent) {
+          console.error(errMsg);
+          break;
+        } else {
+          throw new Error(errMsg);
+        }
+      }
+    }
+    return tokens;
+  }
+};
+
+// src/Renderer.ts
+var _Renderer = class {
+  options;
+  parser;
+  // set by the parser
+  constructor(options2) {
+    this.options = options2 || _defaults;
+  }
+  space(token) {
+    return "";
+  }
+  code({ text, lang, escaped }) {
+    const langString = (lang || "").match(other.notSpaceStart)?.[0];
+    const code = text.replace(other.endingNewline, "") + "\n";
+    if (!langString) {
+      return "<pre><code>" + (escaped ? code : escape2(code, true)) + "</code></pre>\n";
+    }
+    return '<pre><code class="language-' + escape2(langString) + '">' + (escaped ? code : escape2(code, true)) + "</code></pre>\n";
+  }
+  blockquote({ tokens }) {
+    const body = this.parser.parse(tokens);
+    return `<blockquote>
+${body}</blockquote>
+`;
+  }
+  html({ text }) {
+    return text;
+  }
+  heading({ tokens, depth }) {
+    return `<h${depth}>${this.parser.parseInline(tokens)}</h${depth}>
+`;
+  }
+  hr(token) {
+    return "<hr>\n";
+  }
+  list(token) {
+    const ordered = token.ordered;
+    const start = token.start;
+    let body = "";
+    for (let j = 0; j < token.items.length; j++) {
+      const item = token.items[j];
+      body += this.listitem(item);
+    }
+    const type = ordered ? "ol" : "ul";
+    const startAttr = ordered && start !== 1 ? ' start="' + start + '"' : "";
+    return "<" + type + startAttr + ">\n" + body + "</" + type + ">\n";
+  }
+  listitem(item) {
+    let itemBody = "";
+    if (item.task) {
+      const checkbox = this.checkbox({ checked: !!item.checked });
+      if (item.loose) {
+        if (item.tokens[0]?.type === "paragraph") {
+          item.tokens[0].text = checkbox + " " + item.tokens[0].text;
+          if (item.tokens[0].tokens && item.tokens[0].tokens.length > 0 && item.tokens[0].tokens[0].type === "text") {
+            item.tokens[0].tokens[0].text = checkbox + " " + escape2(item.tokens[0].tokens[0].text);
+            item.tokens[0].tokens[0].escaped = true;
+          }
+        } else {
+          item.tokens.unshift({
+            type: "text",
+            raw: checkbox + " ",
+            text: checkbox + " ",
+            escaped: true
+          });
+        }
+      } else {
+        itemBody += checkbox + " ";
+      }
+    }
+    itemBody += this.parser.parse(item.tokens, !!item.loose);
+    return `<li>${itemBody}</li>
+`;
+  }
+  checkbox({ checked }) {
+    return "<input " + (checked ? 'checked="" ' : "") + 'disabled="" type="checkbox">';
+  }
+  paragraph({ tokens }) {
+    return `<p>${this.parser.parseInline(tokens)}</p>
+`;
+  }
+  table(token) {
+    let header = "";
+    let cell = "";
+    for (let j = 0; j < token.header.length; j++) {
+      cell += this.tablecell(token.header[j]);
+    }
+    header += this.tablerow({ text: cell });
+    let body = "";
+    for (let j = 0; j < token.rows.length; j++) {
+      const row = token.rows[j];
+      cell = "";
+      for (let k = 0; k < row.length; k++) {
+        cell += this.tablecell(row[k]);
+      }
+      body += this.tablerow({ text: cell });
+    }
+    if (body) body = `<tbody>${body}</tbody>`;
+    return "<table>\n<thead>\n" + header + "</thead>\n" + body + "</table>\n";
+  }
+  tablerow({ text }) {
+    return `<tr>
+${text}</tr>
+`;
+  }
+  tablecell(token) {
+    const content = this.parser.parseInline(token.tokens);
+    const type = token.header ? "th" : "td";
+    const tag2 = token.align ? `<${type} align="${token.align}">` : `<${type}>`;
+    return tag2 + content + `</${type}>
+`;
+  }
+  /**
+   * span level renderer
+   */
+  strong({ tokens }) {
+    return `<strong>${this.parser.parseInline(tokens)}</strong>`;
+  }
+  em({ tokens }) {
+    return `<em>${this.parser.parseInline(tokens)}</em>`;
+  }
+  codespan({ text }) {
+    return `<code>${escape2(text, true)}</code>`;
+  }
+  br(token) {
+    return "<br>";
+  }
+  del({ tokens }) {
+    return `<del>${this.parser.parseInline(tokens)}</del>`;
+  }
+  link({ href, title, tokens }) {
+    const text = this.parser.parseInline(tokens);
+    const cleanHref = cleanUrl(href);
+    if (cleanHref === null) {
+      return text;
+    }
+    href = cleanHref;
+    let out = '<a href="' + href + '"';
+    if (title) {
+      out += ' title="' + escape2(title) + '"';
+    }
+    out += ">" + text + "</a>";
+    return out;
+  }
+  image({ href, title, text, tokens }) {
+    if (tokens) {
+      text = this.parser.parseInline(tokens, this.parser.textRenderer);
+    }
+    const cleanHref = cleanUrl(href);
+    if (cleanHref === null) {
+      return escape2(text);
+    }
+    href = cleanHref;
+    let out = `<img src="${href}" alt="${text}"`;
+    if (title) {
+      out += ` title="${escape2(title)}"`;
+    }
+    out += ">";
+    return out;
+  }
+  text(token) {
+    return "tokens" in token && token.tokens ? this.parser.parseInline(token.tokens) : "escaped" in token && token.escaped ? token.text : escape2(token.text);
+  }
+};
+
+// src/TextRenderer.ts
+var _TextRenderer = class {
+  // no need for block level renderers
+  strong({ text }) {
+    return text;
+  }
+  em({ text }) {
+    return text;
+  }
+  codespan({ text }) {
+    return text;
+  }
+  del({ text }) {
+    return text;
+  }
+  html({ text }) {
+    return text;
+  }
+  text({ text }) {
+    return text;
+  }
+  link({ text }) {
+    return "" + text;
+  }
+  image({ text }) {
+    return "" + text;
+  }
+  br() {
+    return "";
+  }
+};
+
+// src/Parser.ts
+var _Parser = class __Parser {
+  options;
+  renderer;
+  textRenderer;
+  constructor(options2) {
+    this.options = options2 || _defaults;
+    this.options.renderer = this.options.renderer || new _Renderer();
+    this.renderer = this.options.renderer;
+    this.renderer.options = this.options;
+    this.renderer.parser = this;
+    this.textRenderer = new _TextRenderer();
+  }
+  /**
+   * Static Parse Method
+   */
+  static parse(tokens, options2) {
+    const parser2 = new __Parser(options2);
+    return parser2.parse(tokens);
+  }
+  /**
+   * Static Parse Inline Method
+   */
+  static parseInline(tokens, options2) {
+    const parser2 = new __Parser(options2);
+    return parser2.parseInline(tokens);
+  }
+  /**
+   * Parse Loop
+   */
+  parse(tokens, top = true) {
+    let out = "";
+    for (let i = 0; i < tokens.length; i++) {
+      const anyToken = tokens[i];
+      if (this.options.extensions?.renderers?.[anyToken.type]) {
+        const genericToken = anyToken;
+        const ret = this.options.extensions.renderers[genericToken.type].call({ parser: this }, genericToken);
+        if (ret !== false || !["space", "hr", "heading", "code", "table", "blockquote", "list", "html", "paragraph", "text"].includes(genericToken.type)) {
+          out += ret || "";
+          continue;
+        }
+      }
+      const token = anyToken;
+      switch (token.type) {
+        case "space": {
+          out += this.renderer.space(token);
+          continue;
+        }
+        case "hr": {
+          out += this.renderer.hr(token);
+          continue;
+        }
+        case "heading": {
+          out += this.renderer.heading(token);
+          continue;
+        }
+        case "code": {
+          out += this.renderer.code(token);
+          continue;
+        }
+        case "table": {
+          out += this.renderer.table(token);
+          continue;
+        }
+        case "blockquote": {
+          out += this.renderer.blockquote(token);
+          continue;
+        }
+        case "list": {
+          out += this.renderer.list(token);
+          continue;
+        }
+        case "html": {
+          out += this.renderer.html(token);
+          continue;
+        }
+        case "paragraph": {
+          out += this.renderer.paragraph(token);
+          continue;
+        }
+        case "text": {
+          let textToken = token;
+          let body = this.renderer.text(textToken);
+          while (i + 1 < tokens.length && tokens[i + 1].type === "text") {
+            textToken = tokens[++i];
+            body += "\n" + this.renderer.text(textToken);
+          }
+          if (top) {
+            out += this.renderer.paragraph({
+              type: "paragraph",
+              raw: body,
+              text: body,
+              tokens: [{ type: "text", raw: body, text: body, escaped: true }]
+            });
+          } else {
+            out += body;
+          }
+          continue;
+        }
+        default: {
+          const errMsg = 'Token with "' + token.type + '" type was not found.';
+          if (this.options.silent) {
+            console.error(errMsg);
+            return "";
+          } else {
+            throw new Error(errMsg);
+          }
+        }
+      }
+    }
+    return out;
+  }
+  /**
+   * Parse Inline Tokens
+   */
+  parseInline(tokens, renderer = this.renderer) {
+    let out = "";
+    for (let i = 0; i < tokens.length; i++) {
+      const anyToken = tokens[i];
+      if (this.options.extensions?.renderers?.[anyToken.type]) {
+        const ret = this.options.extensions.renderers[anyToken.type].call({ parser: this }, anyToken);
+        if (ret !== false || !["escape", "html", "link", "image", "strong", "em", "codespan", "br", "del", "text"].includes(anyToken.type)) {
+          out += ret || "";
+          continue;
+        }
+      }
+      const token = anyToken;
+      switch (token.type) {
+        case "escape": {
+          out += renderer.text(token);
+          break;
+        }
+        case "html": {
+          out += renderer.html(token);
+          break;
+        }
+        case "link": {
+          out += renderer.link(token);
+          break;
+        }
+        case "image": {
+          out += renderer.image(token);
+          break;
+        }
+        case "strong": {
+          out += renderer.strong(token);
+          break;
+        }
+        case "em": {
+          out += renderer.em(token);
+          break;
+        }
+        case "codespan": {
+          out += renderer.codespan(token);
+          break;
+        }
+        case "br": {
+          out += renderer.br(token);
+          break;
+        }
+        case "del": {
+          out += renderer.del(token);
+          break;
+        }
+        case "text": {
+          out += renderer.text(token);
+          break;
+        }
+        default: {
+          const errMsg = 'Token with "' + token.type + '" type was not found.';
+          if (this.options.silent) {
+            console.error(errMsg);
+            return "";
+          } else {
+            throw new Error(errMsg);
+          }
+        }
+      }
+    }
+    return out;
+  }
+};
+
+// src/Hooks.ts
+var _Hooks = class {
+  options;
+  block;
+  constructor(options2) {
+    this.options = options2 || _defaults;
+  }
+  static passThroughHooks = /* @__PURE__ */ new Set([
+    "preprocess",
+    "postprocess",
+    "processAllTokens"
+  ]);
+  /**
+   * Process markdown before marked
+   */
+  preprocess(markdown) {
+    return markdown;
+  }
+  /**
+   * Process HTML after marked is finished
+   */
+  postprocess(html2) {
+    return html2;
+  }
+  /**
+   * Process all tokens before walk tokens
+   */
+  processAllTokens(tokens) {
+    return tokens;
+  }
+  /**
+   * Provide function to tokenize markdown
+   */
+  provideLexer() {
+    return this.block ? _Lexer.lex : _Lexer.lexInline;
+  }
+  /**
+   * Provide function to parse tokens
+   */
+  provideParser() {
+    return this.block ? _Parser.parse : _Parser.parseInline;
+  }
+};
+
+// src/Instance.ts
+var Marked = class {
+  defaults = _getDefaults();
+  options = this.setOptions;
+  parse = this.parseMarkdown(true);
+  parseInline = this.parseMarkdown(false);
+  Parser = _Parser;
+  Renderer = _Renderer;
+  TextRenderer = _TextRenderer;
+  Lexer = _Lexer;
+  Tokenizer = _Tokenizer;
+  Hooks = _Hooks;
+  constructor(...args) {
+    this.use(...args);
+  }
+  /**
+   * Run callback for every token
+   */
+  walkTokens(tokens, callback) {
+    let values = [];
+    for (const token of tokens) {
+      values = values.concat(callback.call(this, token));
+      switch (token.type) {
+        case "table": {
+          const tableToken = token;
+          for (const cell of tableToken.header) {
+            values = values.concat(this.walkTokens(cell.tokens, callback));
+          }
+          for (const row of tableToken.rows) {
+            for (const cell of row) {
+              values = values.concat(this.walkTokens(cell.tokens, callback));
+            }
+          }
+          break;
+        }
+        case "list": {
+          const listToken = token;
+          values = values.concat(this.walkTokens(listToken.items, callback));
+          break;
+        }
+        default: {
+          const genericToken = token;
+          if (this.defaults.extensions?.childTokens?.[genericToken.type]) {
+            this.defaults.extensions.childTokens[genericToken.type].forEach((childTokens) => {
+              const tokens2 = genericToken[childTokens].flat(Infinity);
+              values = values.concat(this.walkTokens(tokens2, callback));
+            });
+          } else if (genericToken.tokens) {
+            values = values.concat(this.walkTokens(genericToken.tokens, callback));
+          }
+        }
+      }
+    }
+    return values;
+  }
+  use(...args) {
+    const extensions = this.defaults.extensions || { renderers: {}, childTokens: {} };
+    args.forEach((pack) => {
+      const opts = { ...pack };
+      opts.async = this.defaults.async || opts.async || false;
+      if (pack.extensions) {
+        pack.extensions.forEach((ext) => {
+          if (!ext.name) {
+            throw new Error("extension name required");
+          }
+          if ("renderer" in ext) {
+            const prevRenderer = extensions.renderers[ext.name];
+            if (prevRenderer) {
+              extensions.renderers[ext.name] = function(...args2) {
+                let ret = ext.renderer.apply(this, args2);
+                if (ret === false) {
+                  ret = prevRenderer.apply(this, args2);
+                }
+                return ret;
+              };
+            } else {
+              extensions.renderers[ext.name] = ext.renderer;
+            }
+          }
+          if ("tokenizer" in ext) {
+            if (!ext.level || ext.level !== "block" && ext.level !== "inline") {
+              throw new Error("extension level must be 'block' or 'inline'");
+            }
+            const extLevel = extensions[ext.level];
+            if (extLevel) {
+              extLevel.unshift(ext.tokenizer);
+            } else {
+              extensions[ext.level] = [ext.tokenizer];
+            }
+            if (ext.start) {
+              if (ext.level === "block") {
+                if (extensions.startBlock) {
+                  extensions.startBlock.push(ext.start);
+                } else {
+                  extensions.startBlock = [ext.start];
+                }
+              } else if (ext.level === "inline") {
+                if (extensions.startInline) {
+                  extensions.startInline.push(ext.start);
+                } else {
+                  extensions.startInline = [ext.start];
+                }
+              }
+            }
+          }
+          if ("childTokens" in ext && ext.childTokens) {
+            extensions.childTokens[ext.name] = ext.childTokens;
+          }
+        });
+        opts.extensions = extensions;
+      }
+      if (pack.renderer) {
+        const renderer = this.defaults.renderer || new _Renderer(this.defaults);
+        for (const prop in pack.renderer) {
+          if (!(prop in renderer)) {
+            throw new Error(`renderer '${prop}' does not exist`);
+          }
+          if (["options", "parser"].includes(prop)) {
+            continue;
+          }
+          const rendererProp = prop;
+          const rendererFunc = pack.renderer[rendererProp];
+          const prevRenderer = renderer[rendererProp];
+          renderer[rendererProp] = (...args2) => {
+            let ret = rendererFunc.apply(renderer, args2);
+            if (ret === false) {
+              ret = prevRenderer.apply(renderer, args2);
+            }
+            return ret || "";
+          };
+        }
+        opts.renderer = renderer;
+      }
+      if (pack.tokenizer) {
+        const tokenizer = this.defaults.tokenizer || new _Tokenizer(this.defaults);
+        for (const prop in pack.tokenizer) {
+          if (!(prop in tokenizer)) {
+            throw new Error(`tokenizer '${prop}' does not exist`);
+          }
+          if (["options", "rules", "lexer"].includes(prop)) {
+            continue;
+          }
+          const tokenizerProp = prop;
+          const tokenizerFunc = pack.tokenizer[tokenizerProp];
+          const prevTokenizer = tokenizer[tokenizerProp];
+          tokenizer[tokenizerProp] = (...args2) => {
+            let ret = tokenizerFunc.apply(tokenizer, args2);
+            if (ret === false) {
+              ret = prevTokenizer.apply(tokenizer, args2);
+            }
+            return ret;
+          };
+        }
+        opts.tokenizer = tokenizer;
+      }
+      if (pack.hooks) {
+        const hooks = this.defaults.hooks || new _Hooks();
+        for (const prop in pack.hooks) {
+          if (!(prop in hooks)) {
+            throw new Error(`hook '${prop}' does not exist`);
+          }
+          if (["options", "block"].includes(prop)) {
+            continue;
+          }
+          const hooksProp = prop;
+          const hooksFunc = pack.hooks[hooksProp];
+          const prevHook = hooks[hooksProp];
+          if (_Hooks.passThroughHooks.has(prop)) {
+            hooks[hooksProp] = (arg) => {
+              if (this.defaults.async) {
+                return Promise.resolve(hooksFunc.call(hooks, arg)).then((ret2) => {
+                  return prevHook.call(hooks, ret2);
+                });
+              }
+              const ret = hooksFunc.call(hooks, arg);
+              return prevHook.call(hooks, ret);
+            };
+          } else {
+            hooks[hooksProp] = (...args2) => {
+              let ret = hooksFunc.apply(hooks, args2);
+              if (ret === false) {
+                ret = prevHook.apply(hooks, args2);
+              }
+              return ret;
+            };
+          }
+        }
+        opts.hooks = hooks;
+      }
+      if (pack.walkTokens) {
+        const walkTokens2 = this.defaults.walkTokens;
+        const packWalktokens = pack.walkTokens;
+        opts.walkTokens = function(token) {
+          let values = [];
+          values.push(packWalktokens.call(this, token));
+          if (walkTokens2) {
+            values = values.concat(walkTokens2.call(this, token));
+          }
+          return values;
+        };
+      }
+      this.defaults = { ...this.defaults, ...opts };
+    });
+    return this;
+  }
+  setOptions(opt) {
+    this.defaults = { ...this.defaults, ...opt };
+    return this;
+  }
+  lexer(src, options2) {
+    return _Lexer.lex(src, options2 ?? this.defaults);
+  }
+  parser(tokens, options2) {
+    return _Parser.parse(tokens, options2 ?? this.defaults);
+  }
+  parseMarkdown(blockType) {
+    const parse2 = (src, options2) => {
+      const origOpt = { ...options2 };
+      const opt = { ...this.defaults, ...origOpt };
+      const throwError = this.onError(!!opt.silent, !!opt.async);
+      if (this.defaults.async === true && origOpt.async === false) {
+        return throwError(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));
+      }
+      if (typeof src === "undefined" || src === null) {
+        return throwError(new Error("marked(): input parameter is undefined or null"));
+      }
+      if (typeof src !== "string") {
+        return throwError(new Error("marked(): input parameter is of type " + Object.prototype.toString.call(src) + ", string expected"));
+      }
+      if (opt.hooks) {
+        opt.hooks.options = opt;
+        opt.hooks.block = blockType;
+      }
+      const lexer2 = opt.hooks ? opt.hooks.provideLexer() : blockType ? _Lexer.lex : _Lexer.lexInline;
+      const parser2 = opt.hooks ? opt.hooks.provideParser() : blockType ? _Parser.parse : _Parser.parseInline;
+      if (opt.async) {
+        return Promise.resolve(opt.hooks ? opt.hooks.preprocess(src) : src).then((src2) => lexer2(src2, opt)).then((tokens) => opt.hooks ? opt.hooks.processAllTokens(tokens) : tokens).then((tokens) => opt.walkTokens ? Promise.all(this.walkTokens(tokens, opt.walkTokens)).then(() => tokens) : tokens).then((tokens) => parser2(tokens, opt)).then((html2) => opt.hooks ? opt.hooks.postprocess(html2) : html2).catch(throwError);
+      }
+      try {
+        if (opt.hooks) {
+          src = opt.hooks.preprocess(src);
+        }
+        let tokens = lexer2(src, opt);
+        if (opt.hooks) {
+          tokens = opt.hooks.processAllTokens(tokens);
+        }
+        if (opt.walkTokens) {
+          this.walkTokens(tokens, opt.walkTokens);
+        }
+        let html2 = parser2(tokens, opt);
+        if (opt.hooks) {
+          html2 = opt.hooks.postprocess(html2);
+        }
+        return html2;
+      } catch (e) {
+        return throwError(e);
+      }
+    };
+    return parse2;
+  }
+  onError(silent, async) {
+    return (e) => {
+      e.message += "\nPlease report this to https://github.com/markedjs/marked.";
+      if (silent) {
+        const msg = "<p>An error occurred:</p><pre>" + escape2(e.message + "", true) + "</pre>";
+        if (async) {
+          return Promise.resolve(msg);
+        }
+        return msg;
+      }
+      if (async) {
+        return Promise.reject(e);
+      }
+      throw e;
+    };
+  }
+};
+
+// src/marked.ts
+var markedInstance = new Marked();
+function marked(src, opt) {
+  return markedInstance.parse(src, opt);
+}
+marked.options = marked.setOptions = function(options2) {
+  markedInstance.setOptions(options2);
+  marked.defaults = markedInstance.defaults;
+  changeDefaults(marked.defaults);
+  return marked;
+};
+marked.getDefaults = _getDefaults;
+marked.defaults = _defaults;
+marked.use = function(...args) {
+  markedInstance.use(...args);
+  marked.defaults = markedInstance.defaults;
+  changeDefaults(marked.defaults);
+  return marked;
+};
+marked.walkTokens = function(tokens, callback) {
+  return markedInstance.walkTokens(tokens, callback);
+};
+marked.parseInline = markedInstance.parseInline;
+marked.Parser = _Parser;
+marked.parser = _Parser.parse;
+marked.Renderer = _Renderer;
+marked.TextRenderer = _TextRenderer;
+marked.Lexer = _Lexer;
+marked.lexer = _Lexer.lex;
+marked.Tokenizer = _Tokenizer;
+marked.Hooks = _Hooks;
+marked.parse = marked;
+var options = marked.options;
+var setOptions = marked.setOptions;
+var use = marked.use;
+var walkTokens = marked.walkTokens;
+var parseInline = marked.parseInline;
+var parse = marked;
+var parser = _Parser.parse;
+var lexer = _Lexer.lex;
+
+if(__exports != exports)module.exports = exports;return module.exports}));
+</script>
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+  // ── Checkbox data ────────────────────────────────
+
+  const NURSING_DELEGATION = [
+    "Gastrostomy tube (G-tube) feeding and care",
+    "Nasogastric (NG) tube feeding",
+    "Tracheostomy care and maintenance",
+    "Oral / nasal / tracheostomy suctioning",
+    "Oxygen administration and monitoring",
+    "Nebulizer / aerosol medication treatment",
+    "Blood glucose monitoring",
+    "Insulin administration (subcutaneous injection)",
+    "EpiPen / epinephrine auto-injector administration",
+    "Seizure rescue medication (Diastat / intranasal midazolam)",
+    "Urinary catheterization (intermittent clean)",
+    "Colostomy / ostomy care",
+    "Wound care and sterile dressing changes",
+    "Oral medication administration (school-day doses)",
+    "Injectable medication administration (non-insulin)",
+    "Pulse oximetry monitoring",
+    "Feeding tube medication administration",
+    "Postural drainage / airway clearance techniques",
+    "Vital signs monitoring (blood pressure, heart rate, temperature)",
+    "Medical positioning and transfer (equipment-dependent)",
+    "Hearing aid or cochlear implant management",
+    "Orthotic / splint / brace application and monitoring",
+    "Toileting assistance and hygiene care",
+    "Bowel / ostomy care and management",
+    "Diapering and incontinence care",
+    "Feeding assistance / tube feeding",
+  ];
+
+  const BEHAVIORS = [
+    "Self-injurious behavior (hitting self, head banging, biting self)",
+    "Physical aggression toward others (hitting, kicking, scratching, biting)",
+    "Throwing objects / property destruction",
+    "Verbal outbursts (screaming, yelling, cursing)",
+    "Repetitive talk / perseveration on topics",
+    "Elopement / running away from classroom or campus",
+    "Non-compliance / task refusal",
+    "Spitting",
+    "Inappropriate touching (self or others)",
+    "Stripping / removing clothing",
+    "Anxiety or panic behaviors",
+    "Withdrawal / emotional shutdown",
+    "Prolonged crying spells",
+    "Obsessive or compulsive behaviors",
+    "Severe mood swings / emotional dysregulation",
+    "Pica (ingesting non-food items)",
+    "Rocking, stimming, or repetitive motor behaviors",
+    "Leaving assigned area without permission",
+    "Verbal threats toward others",
+    "Meltdowns (prolonged, intense dysregulation)",
+  ];
+
+  const INTERVENTIONS = [
+    "Verbal redirection",
+    "Non-verbal / gestural prompting",
+    "Visual schedule and daily supports",
+    "Sensory break (quiet space, fidgets, weighted items)",
+    "Movement or motor break",
+    "Cool-down / calm-down time in designated space",
+    "Positive reinforcement and reward system",
+    "Token economy / point system",
+    "First-then board",
+    "Offering structured choices",
+    "1:1 proximity / close physical support",
+    "De-escalation techniques (calm tone, low demands)",
+    "Social stories or video modeling",
+    "Check-in / check-out system",
+    "Planned ignoring of low-level attention-seeking behavior",
+    "Structured routine and predictability",
+    "Crisis prevention / behavior intervention plan",
+    "Behavior contract",
+    "Specific verbal praise and feedback",
+    "Transition warnings (e.g., '5 more minutes')",
+  ];
+
+  const SAFETY = [
+    "1:1 paraprofessional supervision at all times",
+    "Line-of-sight supervision (visual contact maintained)",
+    "Supervision during all transitions between settings",
+    "Secured exits / door alarms for elopement prevention",
+    "Elopement prevention protocol on file",
+    "Seizure precautions and action plan on file",
+    "Allergy-safe environment (strict avoidance protocol)",
+    "EpiPen / emergency medication immediately accessible",
+    "Protective helmet or safety gear",
+    "Non-slip footwear required",
+    "Padded or modified environment (remove hard edges)",
+    "Access to designated calm/safe sensory space",
+    "Supervised meal times / cafeteria monitoring",
+    "Restroom supervision (age-appropriate, privacy maintained)",
+    "Playground and outdoor area supervision",
+    "Physical intervention trained staff required (CPI/NCI certified)",
+    "Medication administration plan on file",
+    "Emergency communication protocol on file",
+    "No unsupervised peer interaction",
+    "Bus aide / safe transportation protocol required",
+  ];
+
+  const COMMUNICATION = [
+    "AAC device (speech-generating device) — primary communication mode",
+    "PECS (Picture Exchange Communication System)",
+    "Communication board or picture card system",
+    "Sign language / manual signs (specify system)",
+    "Use simple language and short sentences",
+    "Allow extended wait time for processing (10+ seconds)",
+    "Repeat or rephrase instructions without frustration",
+    "Avoid idioms, sarcasm, and figurative language",
+    "Supplement verbal directions with written instructions",
+    "Use verbal prompting hierarchy (independent → model)",
+    "Pair verbal directions with visual supports",
+    "Offer structured choices — avoid open-ended questions",
+    "State student's name before giving a direction",
+    "Use positive, affirming language at all times",
+    "Narrate actions and environment to build language",
+    "Use social scripts or role-play for peer interactions",
+    "Reduce auditory and visual distractions during communication",
+    "Model correct language without forced repetition",
+    "Pre-teach vocabulary before new units or activities",
+    "Maintain consistent communication partners and routines",
+  ];
+
+  const MOBILITY_STATUS = [
+    "Ambulates independently",
+    "Ambulates with standby assistance / supervision",
+    "Ambulates with hands-on assistance",
+    "Unsteady gait / high fall risk",
+    "Uses walker or gait trainer",
+    "Uses crutches or cane",
+    "Manual wheelchair — self-propels",
+    "Manual wheelchair — staff propels",
+    "Power wheelchair",
+    "Stroller / adaptive mobility device",
+    "Wears AFOs, orthotics, or braces (follow wear schedule)",
+    "Uses prosthetic limb",
+    "Uses standing frame / stander",
+    "Uses adaptive seating (corner chair, positioning chair, cube chair)",
+    "Limited endurance / fatigues easily",
+    "Weight-bearing restrictions (see notes)",
+    "Temporary injury (cast, boot, crutches — see notes)",
+  ];
+
+  const MOBILITY_SUPPORTS = [
+    "1-person assist for transfers",
+    "2-person assist for transfers",
+    "Mechanical / Hoyer lift for transfers",
+    "Gait belt for ambulation and transfers",
+    "Lock wheelchair brakes during transfers and when stationary",
+    "Repositioning schedule for comfort / pressure relief",
+    "Assistance on stairs / use of handrail",
+    "Elevator access",
+    "Extra passing time between classes",
+    "Leave class early to avoid crowded hallways",
+    "Assistance carrying books, materials, or lunch tray",
+    "Accessible restroom / changing table",
+    "Accessible seating with clear pathways in classroom",
+    "Rest breaks for fatigue",
+    "Adaptive PE / modified physical activity",
+    "Playground and uneven-surface supervision",
+    "Accessible bus / wheelchair lift transportation",
+    "Emergency evacuation plan for mobility needs (evacuation chair / buddy)",
+    "Follow PT / OT recommendations and home exercise program",
+    "Check skin for redness or pressure areas",
+  ];
+
+  // ── Build checkbox grids ─────────────────────────
+
+  function buildGrid(containerId, items) {
+    const container = document.getElementById(containerId);
+    items.forEach((item, i) => {
+      const id = `${containerId}_${i}`;
+      const lbl = document.createElement('label');
+      lbl.className = 'cb-item';
+      lbl.htmlFor = id;
+      lbl.innerHTML = `<input type="checkbox" id="${id}" value="${escAttr(item)}"><span>${escHTML(item)}</span>`;
+      container.appendChild(lbl);
+    });
+  }
+
+  function escAttr(s) { return s.replace(/"/g, '&quot;'); }
+  function escHTML(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  buildGrid('nursing-grid',       NURSING_DELEGATION);
+  buildGrid('behaviors-grid',     BEHAVIORS);
+  buildGrid('interventions-grid', INTERVENTIONS);
+  buildGrid('safety-grid',        SAFETY);
+  buildGrid('communication-grid', COMMUNICATION);
+  buildGrid('mobility-status-grid',   MOBILITY_STATUS);
+  buildGrid('mobility-supports-grid', MOBILITY_SUPPORTS);
+
+  // ── Auto-populate school year ────────────────────
+
+  (function() {
+    const now = new Date();
+    const m = now.getMonth(); // 0 = Jan … 6 = Jul
+    const y = now.getFullYear();
+    const start = m >= 6 ? y : y - 1;
+    document.getElementById('school-year').value = `${start}–${start + 1}`;
+  })();
+
+  // ── Helpers ─────────────────────────────────────
+
+  function val(id) {
+    return (document.getElementById(id).value || '').trim();
+  }
+
+  function getChecked(containerId) {
+    return Array.from(
+      document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)
+    ).map(cb => cb.value);
+  }
+
+  function mdList(items) {
+    if (!items || items.length === 0) return '_None selected_';
+    return items.map(i => `- ${i}`).join('\n');
+  }
+
+  function mdText(text) {
+    return text || '_None provided_';
+  }
+
+  // ── Generate plan ────────────────────────────────
+
+  function generatePlan() {
+    const studentName  = val('student-name') || '[Student Name]';
+    const grade        = val('grade')        || '[Grade]';
+    const dobRaw = val('dob');
+    let dobDisplay = '[Date of Birth]';
+    if (dobRaw) {
+      const parts = dobRaw.split('/');
+      if (parts.length === 3) {
+        const dobDate = new Date(parts[2], parts[0] - 1, parts[1]);
+        const now = new Date();
+        let years = now.getFullYear() - dobDate.getFullYear();
+        const m = now.getMonth() - dobDate.getMonth();
+        if (m < 0 || (m === 0 && now.getDate() < dobDate.getDate())) years--;
+        dobDisplay = `${dobRaw} (age ${years})`;
+      } else {
+        dobDisplay = dobRaw;
+      }
+    }
+    const schoolYear   = val('school-year')  || '[School Year]';
+
+    const parent1Rel   = val('parent1-rel')   || 'Mother';
+    const parent1Name  = val('parent1-name')  || '—';
+    const parent1Phone = val('parent1-phone') || '—';
+    const parent2Rel   = val('parent2-rel')   || 'Father';
+    const parent2Name  = val('parent2-name')  || '—';
+    const parent2Phone = val('parent2-phone') || '—';
+
+    const diagnoses    = mdText(val('diagnoses'));
+    const allergies    = mdText(val('allergies'));
+    const medications  = mdText(val('medications'));
+    const triggers     = mdText(val('triggers'));
+    const nursingNotes = mdText(val('nursing-notes'));
+    const mobilityNotes = mdText(val('mobility-notes'));
+
+    const nursingList      = getChecked('nursing-grid');
+    const behaviorList     = getChecked('behaviors-grid');
+    const interventionList = getChecked('interventions-grid');
+    const safetyList       = getChecked('safety-grid');
+    const commList         = getChecked('communication-grid');
+    const mobilityStatus   = getChecked('mobility-status-grid');
+    const mobilitySupports = getChecked('mobility-supports-grid');
+
+    const today = new Date().toLocaleDateString('en-US', {
+      year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    const plan =
+`# Student Support Strategies
+
+| | |
+|---|---|
+| **Student Name** | ${studentName} |
+| **Grade** | ${grade} |
+| **Date of Birth** | ${dobDisplay} |
+| **School Year** | ${schoolYear} |
+
+---
+
+## Parent / Guardian Contact
+
+| Relationship | Name | Phone |
+|---|---|---|
+| ${parent1Rel} | ${parent1Name} | ${parent1Phone} |
+| ${parent2Rel} | ${parent2Name} | ${parent2Phone} |
+
+---
+
+## Health Information
+
+### Medical Diagnoses
+
+${diagnoses}
+
+### Allergies
+
+${allergies}
+
+### Current Medications
+
+${medications}
+
+---
+
+## Nursing Training / Delegation
+
+### Delegated Procedures
+
+${mdList(nursingList)}
+
+### Additional Nursing Notes
+
+${nursingNotes}
+
+---
+
+## Mobility
+
+### Mobility Status & Equipment
+
+${mdList(mobilityStatus)}
+
+### Mobility Supports & Accommodations
+
+${mdList(mobilitySupports)}
+
+### Additional Mobility Notes
+
+${mobilityNotes}
+
+---
+
+## Social / Emotional
+
+### Documented Behaviors
+
+${mdList(behaviorList)}
+
+### Known Triggers
+
+${triggers}
+
+### Behavioral Interventions
+
+${mdList(interventionList)}
+
+---
+
+## Safety
+
+### Recommended Safety Supports
+
+${mdList(safetyList)}
+
+---
+
+## Communication
+
+### Communication Interventions & Considerations
+
+${mdList(commList)}
+
+---
+
+*This Student Support Strategies document is a working document intended to guide daily instructional support. It should be reviewed and updated regularly in collaboration with the IEP team, classroom teachers, and related service providers. This document does not replace the student's IEP or Behavior Intervention Plan (BIP).*
+`;
+
+    const ta = document.getElementById('output-textarea');
+    ta.value = plan;
+    if (currentView === 'preview') renderPreview();
+    ta.closest('.section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── Copy to clipboard ────────────────────────────
+
+  function copyToClipboard() {
+    const ta  = document.getElementById('output-textarea');
+    const btn = document.getElementById('copy-btn');
+
+    if (!ta.value.trim()) {
+      alert('Please generate the document first by clicking "Generate Student Support Strategies".');
+      return;
+    }
+
+    const succeed = () => {
+      btn.innerHTML = '✅ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerHTML = '📋 Copy to Clipboard';
+        btn.classList.remove('copied');
+      }, 2600);
+    };
+
+    // Modern clipboard API (requires secure context; works on localhost & https)
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(ta.value).then(succeed).catch(() => fallback(ta, succeed));
+    } else {
+      fallback(ta, succeed);
+    }
+  }
+
+  function fallback(ta, onSuccess) {
+    ta.select();
+    ta.setSelectionRange(0, 99999);
+    try {
+      document.execCommand('copy');
+      onSuccess();
+    } catch (e) {
+      alert('Copy failed. Please select the text manually and press Ctrl+C / Cmd+C.');
+    }
+  }
+
+  // ═════════════════════════════════════════════════
+  //  PREVIEW (Markdown → HTML)  — uses the embedded "marked" library
+  // ═════════════════════════════════════════════════
+
+  let currentView = 'edit';
+
+  function sanitizeHTML(html) {
+    // The document is the user's own text, but strip anything that could run code.
+    const doc = new DOMParser().parseFromString('<div id="md-root">' + html + '</div>', 'text/html');
+    doc.querySelectorAll('script,style,iframe,frame,object,embed,link,meta,base,form,noscript')
+      .forEach(n => n.remove());
+    doc.querySelectorAll('*').forEach(el => {
+      Array.from(el.attributes).forEach(a => {
+        const name = a.name.toLowerCase();
+        const v = a.value.replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
+        if (name.startsWith('on')) el.removeAttribute(a.name);
+        else if (['href', 'src', 'xlink:href', 'action', 'formaction'].includes(name) &&
+                 (v.startsWith('javascript:') || v.startsWith('vbscript:'))) el.removeAttribute(a.name);
+      });
+      if (el.tagName === 'A' && el.getAttribute('href') && !el.getAttribute('href').startsWith('#')) {
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
+    // Hide table header rows that are completely empty (e.g. "| | |")
+    doc.querySelectorAll('thead').forEach(th => {
+      if (!th.textContent.trim()) th.remove();
+    });
+    return doc.getElementById('md-root').innerHTML;
+  }
+
+  function renderPreview() {
+    const md = document.getElementById('output-textarea').value;
+    const box = document.getElementById('output-preview');
+    if (!md.trim()) {
+      box.innerHTML = '<p class="md-empty">Nothing to preview yet. Generate the document or type some text in “Edit Text”.</p>';
+      return;
+    }
+    box.innerHTML = sanitizeHTML(marked.parse(md, { gfm: true, breaks: false }));
+  }
+
+  function showView(view) {
+    currentView = view;
+    const ta = document.getElementById('output-textarea');
+    const box = document.getElementById('output-preview');
+    const isPreview = view === 'preview';
+    if (isPreview) {
+      box.style.minHeight = Math.max(480, ta.offsetHeight) + 'px';
+      renderPreview();
+    }
+    ta.hidden = isPreview;
+    box.hidden = !isPreview;
+    document.getElementById('tab-edit').classList.toggle('active', !isPreview);
+    document.getElementById('tab-preview').classList.toggle('active', isPreview);
+    document.getElementById('tab-edit').setAttribute('aria-selected', String(!isPreview));
+    document.getElementById('tab-preview').setAttribute('aria-selected', String(isPreview));
+  }
+
+  // ═════════════════════════════════════════════════
+  //  PDF EXPORT  — builds a real (text-based) PDF file in the browser.
+  //  No internet, no print dialog. Uses the built-in PDF fonts
+  //  (Helvetica / Courier) so no font files need to be embedded.
+  // ═════════════════════════════════════════════════
+
+  async function downloadPDF() {
+    const md = document.getElementById('output-textarea').value;
+    if (!md.trim()) {
+      alert('Please generate the document first by clicking "Generate Student Support Strategies".');
+      return;
+    }
+    const btn = document.getElementById('pdf-btn');
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Creating PDF…';
+    try {
+      const name = val('student-name');
+      const bytes = await MarkdownPDF.create(md, {
+        footerLeft: 'Student Support Strategies' + (name ? ' — ' + name : ''),
+      });
+      const safe = s => s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const filename = 'Student Support Strategies' + (name ? ' - ' + safe(name) : '') + '.pdf';
+      saveFile(bytes, filename, 'application/pdf');
+      btn.innerHTML = '✅ PDF Saved!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = label; btn.classList.remove('copied'); }, 2600);
+    } catch (e) {
+      console.error(e);
+      alert('Sorry, the PDF could not be created.\n\n' + (e && e.message ? e.message : e));
+      btn.innerHTML = label;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function saveFile(bytes, filename, type) {
+    const blob = new Blob([bytes], { type });
+    if (window.navigator && window.navigator.msSaveOrOpenBlob) {   // old Edge / IE
+      window.navigator.msSaveOrOpenBlob(blob, filename);
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  const MarkdownPDF = (() => {
+    // Glyph widths (1/1000 em) for WinAnsi codes 0–255 — from the Adobe core font metrics.
+    const W_HELV  = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500];
+    const W_HELVB = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556];
+
+    const PAGE_W = 612, PAGE_H = 792;              // US Letter, points
+    const M_L = 54, M_R = 54, M_T = 54, M_B = 64;  // margins (0.75")
+    const CONTENT_W = PAGE_W - M_L - M_R;
+    const BODY_SIZE = 10.5;
+    const LEAD = 1.4;
+    const PARA_GAP = 7;
+
+    const C_TEXT  = [0.12, 0.16, 0.23];
+    const C_HEAD  = [0.07, 0.15, 0.32];
+    const C_MUTED = [0.39, 0.45, 0.55];
+    const C_LINK  = [0.11, 0.31, 0.85];
+    const C_RULE  = [0.80, 0.84, 0.88];
+    const C_ACCENT = [0.23, 0.51, 0.96];
+    const C_CODEBG = [0.945, 0.957, 0.969];
+    const C_THBG  = [0.925, 0.94, 0.96];
+
+    const FONTS = { R: 'F1', B: 'F2', I: 'F3', BI: 'F4', M: 'F5', MB: 'F6' };
+    const BASEFONTS = { F1: 'Helvetica', F2: 'Helvetica-Bold', F3: 'Helvetica-Oblique',
+                        F4: 'Helvetica-BoldOblique', F5: 'Courier', F6: 'Courier-Bold' };
+
+    // ── Text encoding (Unicode → WinAnsi) ──────────
+    const WIN_SPECIAL = {
+      0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86,
+      0x2021: 0x87, 0x02C6: 0x88, 0x2030: 0x89, 0x0160: 0x8A, 0x2039: 0x8B, 0x0152: 0x8C,
+      0x017D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95,
+      0x2013: 0x96, 0x2014: 0x97, 0x02DC: 0x98, 0x2122: 0x99, 0x0161: 0x9A, 0x203A: 0x9B,
+      0x0153: 0x9C, 0x017E: 0x9E, 0x0178: 0x9F,
+    };
+    const REPLACE = {
+      '→': '->', '←': '<-', '↔': '<->', '⇒': '=>', '⇐': '<=', '↑': '^', '↓': 'v',
+      '≥': '>=', '≤': '<=', '≠': '!=', '≈': '~', '−': '-', '‐': '-', '‑': '-', '‒': '-', '―': '—',
+      '✓': '[x]', '✔': '[x]', '✅': '[x]', '☑': '[x]', '☐': '[ ]', '✗': 'x', '✘': 'x', '❌': 'x',
+      '★': '*', '☆': '*', '◦': '°', '▪': '•', '▫': '•', '●': '•', '○': '°', '■': '•', '□': '•',
+      '′': "'", '″': '"', ' ': ' ', ' ': ' ', ' ': ' ', ' ': ' ', ' ': ' ',
+    };
+
+    function toWinAnsi(str) {
+      let out = '';
+      for (const ch of String(str)) {
+        const c = ch.codePointAt(0);
+        if (c === 9) { out += '    '; continue; }
+        if (c === 10 || c === 13) { out += ' '; continue; }
+        if ((c >= 32 && c < 127) || (c >= 0xA1 && c <= 0xFF)) { out += ch; continue; }
+        if (WIN_SPECIAL[c]) { out += String.fromCharCode(WIN_SPECIAL[c]); continue; }
+        if (REPLACE[ch] !== undefined) { out += REPLACE[ch]; continue; }
+        // emoji, symbols, zero-width & combining characters: drop silently
+        if (c < 32 || c === 0x7F || (c >= 0x80 && c < 0xA0) || (c >= 0x200B && c <= 0x200F) ||
+            c === 0xFE0F || c === 0xFE0E || (c >= 0x2190 && c <= 0x2BFF) || c >= 0x1F000 ||
+            (c >= 0x0300 && c <= 0x036F)) continue;
+        // accented letters etc. → closest plain letters
+        const base = ch.normalize('NFKD').replace(/[̀-ͯ]/g, '');
+        if (base && base !== ch && /^[\x20-\x7e\xa1-\xff]+$/.test(base)) { out += base; continue; }
+        out += '?';
+      }
+      return out;
+    }
+
+    function pdfStr(s) { return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+
+    function textWidth(s, font, size) {
+      if (font === 'M' || font === 'MB') return s.length * 600 * size / 1000;
+      const w = (font === 'B' || font === 'BI') ? W_HELVB : W_HELV;
+      let t = 0;
+      for (let i = 0; i < s.length; i++) t += w[s.charCodeAt(i)] || 556;
+      return t * size / 1000;
+    }
+
+    const entityBox = document.createElement('textarea');
+    function decodeEntities(s) {
+      if (!s || s.indexOf('&') === -1) return s || '';
+      entityBox.innerHTML = s;
+      return entityBox.value;
+    }
+    function stripTags(html) {
+      return decodeEntities(String(html)
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(p|div|li|tr|h[1-6]|blockquote|pre|table|ul|ol)>/gi, '\n')
+        .replace(/<[^>]*>/g, ''));
+    }
+
+    const n2 = n => String(Math.round(n * 100) / 100);
+    const Y = y => n2(PAGE_H - y);
+    const rgb = c => c.map(n2).join(' ');
+
+    // ── Document / page state ──────────────────────
+    function newDoc(images) {
+      const doc = {
+        pages: [], page: null, y: M_T, marker: null, images,
+        bottom: PAGE_H - M_B,
+        newPage() {
+          this.page = { ops: [], annots: [], xobjs: new Set() };
+          this.pages.push(this.page);
+          this.y = M_T;
+        },
+        ensure(h) { if (this.noBreak) return; if (this.y + h > this.bottom && this.y > M_T + 0.5) this.newPage(); },
+        op(s) { this.page.ops.push(s); },
+        atTop() { return this.y <= M_T + 0.5; },
+      };
+      doc.newPage();
+      return doc;
+    }
+
+    function fillRect(doc, x, top, w, h, color) {
+      doc.op(`${rgb(color)} rg ${n2(x)} ${Y(top + h)} ${n2(w)} ${n2(h)} re f`);
+    }
+    function strokeRect(doc, x, top, w, h, color, lw) {
+      doc.op(`${rgb(color)} RG ${n2(lw)} w ${n2(x)} ${Y(top + h)} ${n2(w)} ${n2(h)} re S`);
+    }
+    function line(doc, x1, y1, x2, y2, color, lw) {
+      doc.op(`${rgb(color)} RG ${n2(lw)} w ${n2(x1)} ${Y(y1)} m ${n2(x2)} ${Y(y2)} l S`);
+    }
+    function text(doc, x, baseline, s, font, size, color) {
+      if (!s) return;
+      doc.op(`BT /${FONTS[font]} ${n2(size)} Tf ${rgb(color)} rg ${n2(x)} ${Y(baseline)} Td (${pdfStr(s)}) Tj ET`);
+    }
+
+    // List markers are drawn on the baseline of the first line of their item.
+    function consumeMarker(doc, baseline, size) {
+      const m = doc.marker;
+      if (!m) return;
+      doc.marker = null;
+      if (m.checkbox) {
+        const b = size * 0.78, x = m.x + 2, top = baseline - b * 0.92;
+        strokeRect(doc, x, top, b, b, C_MUTED, 0.8);
+        if (m.checked) {
+          doc.op(`${rgb(C_HEAD)} RG 1.3 w ${n2(x + b * 0.2)} ${Y(top + b * 0.52)} m ` +
+                 `${n2(x + b * 0.42)} ${Y(top + b * 0.78)} l ${n2(x + b * 0.85)} ${Y(top + b * 0.2)} l S`);
+        }
+      } else {
+        const s = toWinAnsi(m.text);
+        const w = textWidth(s, 'R', size);
+        const x = m.right ? m.x + m.w - w - 5 : m.x + 3;
+        text(doc, x, baseline, s, 'R', size, m.color || C_TEXT);
+      }
+    }
+
+    // ── Inline tokens → styled runs ────────────────
+    function inlineRuns(tokens, style) {
+      style = style || {};
+      const runs = [];
+      for (const t of tokens || []) {
+        switch (t.type) {
+          case 'strong':   runs.push(...inlineRuns(t.tokens, { ...style, bold: true })); break;
+          case 'em':       runs.push(...inlineRuns(t.tokens, { ...style, italic: true })); break;
+          case 'del':      runs.push(...inlineRuns(t.tokens, { ...style, strike: true })); break;
+          case 'codespan': runs.push({ ...style, code: true, text: t.text }); break;
+          case 'link':     runs.push(...inlineRuns(t.tokens, { ...style, link: t.href })); break;
+          case 'image':    runs.push({ ...style, image: t.href, alt: t.text || '' }); break;
+          case 'br':       runs.push({ br: true }); break;
+          case 'escape':   runs.push({ ...style, text: t.text }); break;
+          case 'html': {
+            const tag = t.text.trim().toLowerCase();
+            if (/^<br\s*\/?>$/.test(tag)) { runs.push({ br: true }); break; }
+            if (/^<(b|strong)>$/.test(tag)) { style = { ...style, bold: true }; break; }
+            if (/^<\/(b|strong)>$/.test(tag)) { style = { ...style, bold: false }; break; }
+            if (/^<(i|em)>$/.test(tag)) { style = { ...style, italic: true }; break; }
+            if (/^<\/(i|em)>$/.test(tag)) { style = { ...style, italic: false }; break; }
+            if (/^<(s|del|strike)>$/.test(tag)) { style = { ...style, strike: true }; break; }
+            if (/^<\/(s|del|strike)>$/.test(tag)) { style = { ...style, strike: false }; break; }
+            if (/^<(u|ins)>$/.test(tag)) { style = { ...style, underline: true }; break; }
+            if (/^<\/(u|ins)>$/.test(tag)) { style = { ...style, underline: false }; break; }
+            const s = stripTags(t.text);
+            if (s) runs.push({ ...style, text: s });
+            break;
+          }
+          case 'text':
+            if (t.tokens && t.tokens.length) runs.push(...inlineRuns(t.tokens, style));
+            else runs.push({ ...style, text: decodeEntities(t.text) });
+            break;
+          default:
+            if (t.tokens) runs.push(...inlineRuns(t.tokens, style));
+            else if (t.text) runs.push({ ...style, text: decodeEntities(t.text) });
+        }
+      }
+      return runs;
+    }
+
+    function fontKey(r) {
+      if (r.code) return r.bold ? 'MB' : 'M';
+      if (r.bold && r.italic) return 'BI';
+      if (r.bold) return 'B';
+      if (r.italic) return 'I';
+      return 'R';
+    }
+
+    function toPieces(runs, size, color) {
+      const pieces = [];
+      for (const r of runs) {
+        if (r.br) { pieces.push({ br: true }); continue; }
+        if (r.image) { pieces.push({ image: r.image, alt: r.alt, link: r.link }); continue; }
+        const font = fontKey(r);
+        const sz = r.code ? size * 0.9 : size;
+        const col = r.link ? C_LINK : (r.color || color);
+        let s = toWinAnsi(r.text);
+        if (!r.code) s = s.replace(/ {2,}/g, ' ');
+        for (const part of s.split(/( +)/)) {
+          if (!part) continue;
+          pieces.push({
+            text: part, space: part[0] === ' ', font, size: sz, color: col,
+            link: r.link, strike: r.strike, underline: r.underline || !!r.link, code: r.code,
+            w: textWidth(part, font, sz),
+          });
+        }
+      }
+      return pieces;
+    }
+
+    // Greedy word-wrap. Returns lines of positioned pieces.
+    function layoutLines(pieces, maxW, baseSize, images) {
+      const lines = [];
+      let cur = [], curW = 0, pending = null;
+      const finish = () => {
+        let size = baseSize;
+        cur.forEach(p => { if (p.size > size) size = p.size; });
+        while (cur.length && cur[cur.length - 1].space && !cur[cur.length - 1].code) cur.pop();
+        const width = cur.length ? cur[cur.length - 1].x + cur[cur.length - 1].w : 0;
+        lines.push({ items: cur, size, width, height: size * LEAD });
+        cur = []; curW = 0; pending = null;
+      };
+      const put = p => { cur.push({ ...p, x: curW }); curW += p.w; };
+
+      let i = 0;
+      while (i < pieces.length) {
+        const p = pieces[i];
+        if (p.br) { finish(); i++; continue; }
+        if (p.image) {
+          if (cur.length) finish();
+          lines.push(imageLine(p, maxW, baseSize, images));
+          i++; continue;
+        }
+        if (p.space) { if (cur.length) pending = p; i++; continue; }
+
+        const word = []; let ww = 0;
+        while (i < pieces.length && !pieces[i].br && !pieces[i].image && !pieces[i].space) {
+          word.push(pieces[i]); ww += pieces[i].w; i++;
+        }
+        const sw = pending ? pending.w : 0;
+        if (cur.length && curW + sw + ww > maxW) finish();
+        else if (pending && cur.length) put(pending);
+        pending = null;
+
+        if (ww <= maxW - curW) { word.forEach(put); continue; }
+        // A single word longer than the line: break it by characters.
+        for (const wp of word) {
+          let buf = '';
+          for (const ch of wp.text) {
+            const cw = textWidth(ch, wp.font, wp.size);
+            const bw = textWidth(buf, wp.font, wp.size);
+            if (curW + bw + cw > maxW && (cur.length || buf)) {
+              if (buf) put({ ...wp, text: buf, w: bw });
+              finish(); buf = '';
+            }
+            buf += ch;
+          }
+          if (buf) put({ ...wp, text: buf, w: textWidth(buf, wp.font, wp.size) });
+        }
+      }
+      if (cur.length || !lines.length) finish();
+      return lines;
+    }
+
+    function imageLine(p, maxW, baseSize, images) {
+      const info = images[p.image];
+      if (!info) {
+        const label = toWinAnsi('[Image' + (p.alt ? ': ' + p.alt : '') + ']');
+        const w = textWidth(label, 'I', baseSize);
+        return { items: [{ text: label, font: 'I', size: baseSize, color: C_MUTED, x: 0, w }],
+                 size: baseSize, width: w, height: baseSize * LEAD };
+      }
+      let w = info.w * 0.75, h = info.h * 0.75;           // px → pt
+      const maxH = (PAGE_H - M_T - M_B) * 0.7;
+      const k = Math.min(1, maxW / w, maxH / h);
+      w *= k; h *= k;
+      return { image: info, link: p.link, w, h, width: w, size: baseSize, height: h + 6 };
+    }
+
+    function drawLines(doc, lines, x, maxW, align) {
+      for (const ln of lines) {
+        doc.ensure(ln.height);
+        const top = doc.y;
+        if (ln.image) {
+          consumeMarker(doc, top + ln.size, ln.size);
+          const ix = align === 'center' ? x + (maxW - ln.w) / 2 : align === 'right' ? x + maxW - ln.w : x;
+          doc.op(`q ${n2(ln.w)} 0 0 ${n2(ln.h)} ${n2(ix)} ${Y(top + 3 + ln.h)} cm /${ln.image.name} Do Q`);
+          doc.page.xobjs.add(ln.image);
+          if (ln.link) addLink(doc, ix, top + 3, ln.w, ln.h, ln.link);
+          doc.y += ln.height;
+          continue;
+        }
+        const baseline = top + (ln.height - ln.size) / 2 + ln.size * 0.8;
+        consumeMarker(doc, baseline, ln.size);
+        const off = align === 'center' ? (maxW - ln.width) / 2 : align === 'right' ? maxW - ln.width : 0;
+        for (const it of ln.items) {
+          const ix = x + off + it.x;
+          if (it.code) fillRect(doc, ix - 0.5, baseline - it.size * 0.82, it.w + 1, it.size * 1.08, C_CODEBG);
+          if (!it.space) text(doc, ix, baseline, it.text, it.font, it.size, it.color);
+          if (it.underline) line(doc, ix, baseline + 1.3, ix + it.w, baseline + 1.3, it.color, 0.5);
+          if (it.strike) line(doc, ix, baseline - it.size * 0.3, ix + it.w, baseline - it.size * 0.3, it.color, 0.6);
+          if (it.link) addLink(doc, ix, baseline - it.size * 0.85, it.w, it.size * 1.15, it.link);
+        }
+        doc.y += ln.height;
+      }
+    }
+
+    function addLink(doc, x, top, w, h, href) {
+      if (!/^(https?:|mailto:|tel:|ftp:)/i.test(href || '')) return;
+      doc.page.annots.push({ rect: [x, PAGE_H - top - h, x + w, PAGE_H - top], uri: href });
+    }
+
+    function measureLinesH(lines) { return lines.reduce((a, l) => a + l.height, 0); }
+
+    // ── Block renderers ────────────────────────────
+    const HEAD_SIZES = [20, 15.5, 13, 11.5, 10.5, 10];
+    const BULLETS = ['•', '–', '·'];
+
+    function renderBlocks(doc, tokens, ctx) {
+      for (const t of tokens || []) {
+        switch (t.type) {
+          case 'space': case 'def': break;
+          case 'heading':    renderHeading(doc, t, ctx); break;
+          case 'paragraph':  renderPara(doc, t.tokens, ctx); break;
+          case 'text':       renderPara(doc, t.tokens || [{ type: 'text', text: t.text }], ctx); break;
+          case 'list':       renderList(doc, t, ctx); break;
+          case 'blockquote': renderQuote(doc, t, ctx); break;
+          case 'code':       renderCode(doc, t, ctx); break;
+          case 'table':      renderTable(doc, t, ctx); break;
+          case 'hr':         renderHr(doc, ctx); break;
+          case 'html':       renderHtmlBlock(doc, t, ctx); break;
+          default:
+            if (t.tokens) renderPara(doc, t.tokens, ctx);
+            else if (t.text) renderPara(doc, [{ type: 'text', text: t.text }], ctx);
+        }
+      }
+    }
+
+    function renderPara(doc, tokens, ctx) {
+      const lines = layoutLines(toPieces(inlineRuns(tokens), ctx.size, ctx.color), ctx.width, ctx.size, doc.images);
+      drawLines(doc, lines, ctx.x, ctx.width);
+      doc.y += ctx.tight ? 2 : PARA_GAP;
+    }
+
+    function renderHeading(doc, t, ctx) {
+      const lvl = Math.min(Math.max(t.depth, 1), 6);
+      const size = HEAD_SIZES[lvl - 1];
+      const color = lvl === 6 ? C_MUTED : C_HEAD;
+      const lines = layoutLines(toPieces(inlineRuns(t.tokens, { bold: true }), size, color), ctx.width, size, doc.images);
+      const h = measureLinesH(lines);
+      if (!doc.atTop()) doc.y += lvl <= 2 ? 10 : 6;
+      doc.ensure(h + 8 + BODY_SIZE * LEAD * 2);   // keep heading with what follows
+      drawLines(doc, lines, ctx.x, ctx.width);
+      if (lvl <= 2) {
+        doc.y += 2;
+        line(doc, ctx.x, doc.y, ctx.x + ctx.width, doc.y, lvl === 1 ? C_ACCENT : C_RULE, lvl === 1 ? 1.8 : 0.8);
+        doc.y += 8;
+      } else {
+        doc.y += 4;
+      }
+    }
+
+    function renderList(doc, t, ctx) {
+      const depth = ctx.listDepth || 0;
+      const start = (t.start === '' || t.start == null || isNaN(Number(t.start))) ? 1 : Number(t.start);
+      const indent = t.ordered ? Math.max(20, textWidth(String(start + t.items.length) + '.', 'R', ctx.size) + 9) : 16;
+      t.items.forEach((item, i) => {
+        doc.marker = item.task ? { checkbox: true, checked: item.checked }
+                   : t.ordered ? { text: (start + i) + '.', right: true }
+                   : { text: BULLETS[depth % BULLETS.length] };
+        doc.marker.x = ctx.x; doc.marker.w = indent; doc.marker.color = ctx.color;
+        const sub = { ...ctx, x: ctx.x + indent, width: ctx.width - indent, listDepth: depth + 1, tight: !t.loose };
+        renderBlocks(doc, item.tokens, sub);
+        if (doc.marker) {                  // empty list item
+          doc.ensure(ctx.size * LEAD);
+          consumeMarker(doc, doc.y + ctx.size * 1.0, ctx.size);
+          doc.y += ctx.size * LEAD;
+        }
+        if (t.loose) doc.y += 1;
+      });
+      if (depth === 0 || !ctx.tight) doc.y += PARA_GAP - 2;
+    }
+
+    function renderQuote(doc, t, ctx) {
+      const startPage = doc.pages.length - 1, startY = doc.y;
+      const sub = { ...ctx, x: ctx.x + 14, width: ctx.width - 14, color: C_MUTED, tight: false };
+      renderBlocks(doc, t.tokens, sub);
+      const endY = doc.y - PARA_GAP + 2;
+      const endPage = doc.pages.length - 1;
+      for (let p = startPage; p <= endPage; p++) {
+        const y1 = p === startPage ? startY : M_T;
+        const y2 = p === endPage ? endY : PAGE_H - M_B;
+        if (y2 > y1) doc.pages[p].ops.push(`${rgb(C_RULE)} rg ${n2(ctx.x)} ${Y(y2)} 3 ${n2(y2 - y1)} re f`);
+      }
+      doc.y += 4;
+    }
+
+    function renderCode(doc, t, ctx) {
+      const size = 8.8, lh = size * 1.45, pad = 7;
+      const maxChars = Math.max(10, Math.floor((ctx.width - pad * 2) / (size * 0.6)));
+      const lines = [];
+      String(t.text).split('\n').forEach(raw => {
+        let s = toWinAnsi(raw.replace(/\t/g, '    '));
+        if (!s.length) { lines.push(''); return; }
+        while (s.length > maxChars) { lines.push(s.slice(0, maxChars)); s = s.slice(maxChars); }
+        lines.push(s);
+      });
+      doc.ensure(pad + lh * Math.min(lines.length, 3));
+      fillRect(doc, ctx.x, doc.y, ctx.width, pad, C_CODEBG);
+      doc.y += pad;
+      lines.forEach((s, i) => {
+        if (doc.y + lh > doc.bottom) { doc.newPage(); }
+        const isLast = i === lines.length - 1;
+        fillRect(doc, ctx.x, doc.y, ctx.width, lh + (isLast ? pad : 0), C_CODEBG);
+        const baseline = doc.y + lh * 0.75;
+        consumeMarker(doc, baseline, ctx.size);
+        text(doc, ctx.x + pad, baseline, s, 'M', size, C_TEXT);
+        doc.y += lh;
+      });
+      doc.y += pad + PARA_GAP;
+    }
+
+    function renderHr(doc, ctx) {
+      doc.ensure(16);
+      if (doc.atTop()) return;
+      doc.y += 5;
+      line(doc, ctx.x, doc.y, ctx.x + ctx.width, doc.y, C_RULE, 1);
+      doc.y += 10;
+    }
+
+    function renderHtmlBlock(doc, t, ctx) {
+      const s = stripTags(t.text).replace(/\n{3,}/g, '\n\n').trim();
+      if (!s) return;
+      const tokens = [];
+      s.split('\n').forEach((ln, i) => {
+        if (i) tokens.push({ type: 'br' });
+        tokens.push({ type: 'escape', text: ln });
+      });
+      renderPara(doc, tokens, ctx);
+    }
+
+    function renderTable(doc, t, ctx) {
+      const size = ctx.size * 0.92, pad = 5;
+      const ncol = t.header.length;
+      const headerEmpty = t.header.every(c => !String(c.text || '').trim());
+      const allRows = (headerEmpty ? [] : [t.header]).concat(t.rows);
+      if (!allRows.length) return;
+
+      const cellPieces = (cell, isHead) =>
+        toPieces(inlineRuns(cell.tokens, isHead ? { bold: true } : {}), size, ctx.color);
+
+      // Natural (unwrapped) and minimum (longest word) widths per column
+      const nat = new Array(ncol).fill(pad * 2 + 8), min = new Array(ncol).fill(pad * 2 + 8);
+      allRows.forEach((row, ri) => row.forEach((cell, ci) => {
+        if (ci >= ncol) return;
+        const ps = cellPieces(cell, ri === 0 && !headerEmpty);
+        let total = 0, word = 0, longest = 0;
+        ps.forEach(p => {
+          const w = p.image ? 60 : (p.w || 0);
+          total += w;
+          if (p.space || p.br || p.image) { longest = Math.max(longest, word, p.image ? 60 : 0); word = 0; }
+          else word += w;
+        });
+        longest = Math.max(longest, word);
+        nat[ci] = Math.max(nat[ci], total + pad * 2 + 1);
+        min[ci] = Math.max(min[ci], Math.min(longest, ctx.width * 0.4) + pad * 2 + 1);
+      }));
+
+      const W = ctx.width;
+      const sumNat = nat.reduce((a, b) => a + b, 0);
+      let widths;
+      if (sumNat <= W) {
+        widths = nat.map(n => n * W / sumNat);
+      } else {
+        const sumMin = min.reduce((a, b) => a + b, 0);
+        if (sumMin >= W) widths = min.map(m => m * W / sumMin);
+        else {
+          const extra = W - sumMin;
+          const want = nat.map((n, i) => n - min[i]);
+          const sumWant = want.reduce((a, b) => a + b, 0) || 1;
+          widths = min.map((m, i) => m + extra * want[i] / sumWant);
+        }
+      }
+
+      const layoutRow = (row, isHead) => {
+        const cells = [];
+        for (let ci = 0; ci < ncol; ci++) {
+          const cell = row[ci] || { tokens: [] };
+          const lines = layoutLines(cellPieces(cell, isHead), widths[ci] - pad * 2, size, doc.images);
+          cells.push(lines);
+        }
+        const h = Math.max(...cells.map(measureLinesH)) + pad * 2;
+        return { cells, h, isHead };
+      };
+
+      const drawRow = r => {
+        const top = doc.y;
+        doc.noBreak = true;
+        let x = ctx.x;
+        if (r.isHead) fillRect(doc, ctx.x, top, W, r.h, C_THBG);
+        if (doc.marker) consumeMarker(doc, top + pad + size, ctx.size);
+        r.cells.forEach((lines, ci) => {
+          doc.y = top + pad;
+          const align = r.isHead && !t.align[ci] ? 'left' : (t.align[ci] || 'left');
+          drawLines(doc, lines, x + pad, widths[ci] - pad * 2, align);
+          strokeRect(doc, x, top, widths[ci], r.h, C_RULE, 0.6);
+          x += widths[ci];
+        });
+        doc.y = top + r.h;
+        doc.noBreak = false;
+      };
+
+      const head = headerEmpty ? null : layoutRow(t.header, true);
+      const bodyRows = t.rows.map(r => layoutRow(r, false));
+      const maxRowH = doc.bottom - M_T - (head ? head.h : 0) - 4;
+
+      doc.ensure((head ? head.h : 0) + (bodyRows[0] ? Math.min(bodyRows[0].h, maxRowH) : 0));
+      if (head) drawRow(head);
+      bodyRows.forEach(r => {
+        if (doc.y + Math.min(r.h, maxRowH) > doc.bottom) {
+          doc.newPage();
+          if (head) drawRow(head);          // repeat header on each page
+        }
+        drawRow(r);
+      });
+      doc.y += PARA_GAP + 3;
+    }
+
+    // ── Images: only data: URIs / same-origin images can be embedded ──
+    function loadImages(hrefs) {
+      const map = {};
+      let n = 0;
+      return Promise.all(hrefs.map(href => new Promise(resolve => {
+        const img = new Image();
+        const done = () => resolve();
+        const timer = setTimeout(done, 4000);
+        img.onload = () => {
+          clearTimeout(timer);
+          try {
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth; c.height = img.naturalHeight;
+            if (!c.width || !c.height) return done();
+            const g = c.getContext('2d');
+            g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+            g.drawImage(img, 0, 0);
+            const url = c.toDataURL('image/jpeg', 0.92);
+            map[href] = { name: 'Im' + (++n), w: c.width, h: c.height, data: atob(url.split(',')[1]) };
+          } catch (e) { /* tainted canvas (e.g. local file) — fall back to alt text */ }
+          done();
+        };
+        img.onerror = () => { clearTimeout(timer); done(); };
+        img.src = href;
+      }))).then(() => map);
+    }
+
+    // ── PDF file assembly ──────────────────────────
+    function assemble(doc, info) {
+      const objs = [];
+      const add = s => { objs.push(s); return objs.length; };
+      add(null); add(null);                         // 1 = catalog, 2 = pages (filled later)
+
+      const fontRefs = Object.keys(BASEFONTS).map(k =>
+        `/${k} ${add(`<< /Type /Font /Subtype /Type1 /BaseFont /${BASEFONTS[k]} /Encoding /WinAnsiEncoding >>`)} 0 R`);
+
+      const imgObj = new Map();
+      doc.pages.forEach(p => p.xobjs.forEach(im => {
+        if (imgObj.has(im)) return;
+        imgObj.set(im, add(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.data.length} >>\n` +
+          `stream\n${im.data}\nendstream`));
+      }));
+
+      const total = doc.pages.length;
+      const footLeft = toWinAnsi(info.footerLeft || '');
+      const pageIds = [];
+      doc.pages.forEach((p, i) => {
+        // footer
+        const fy = PAGE_H - M_B + 26;
+        p.ops.push(`${rgb(C_RULE)} RG 0.6 w ${M_L} ${Y(fy - 10)} m ${PAGE_W - M_R} ${Y(fy - 10)} l S`);
+        if (footLeft) p.ops.push(`BT /F1 8 Tf ${rgb(C_MUTED)} rg ${M_L} ${Y(fy)} Td (${pdfStr(footLeft)}) Tj ET`);
+        const pn = `Page ${i + 1} of ${total}`;
+        p.ops.push(`BT /F1 8 Tf ${rgb(C_MUTED)} rg ${n2(PAGE_W - M_R - textWidth(pn, 'R', 8))} ${Y(fy)} Td (${pn}) Tj ET`);
+
+        const content = p.ops.join('\n');
+        const cid = add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+        const annots = p.annots.map(a => add(
+          `<< /Type /Annot /Subtype /Link /Rect [${a.rect.map(n2).join(' ')}] /Border [0 0 0] ` +
+          `/A << /S /URI /URI (${pdfStr(toWinAnsi(a.uri))}) >> >>`) + ' 0 R');
+        const xo = Array.from(p.xobjs).map(im => `/${im.name} ${imgObj.get(im)} 0 R`).join(' ');
+        pageIds.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] ` +
+          `/Resources << /Font << ${fontRefs.join(' ')} >>${xo ? ` /XObject << ${xo} >>` : ''} >> ` +
+          `/Contents ${cid} 0 R${annots.length ? ` /Annots [${annots.join(' ')}]` : ''} >>`));
+      });
+
+      objs[0] = '<< /Type /Catalog /Pages 2 0 R >>';
+      objs[1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${total} >>`;
+      const d = new Date(), pz = v => String(v).padStart(2, '0');
+      const stamp = `D:${d.getFullYear()}${pz(d.getMonth() + 1)}${pz(d.getDate())}${pz(d.getHours())}${pz(d.getMinutes())}${pz(d.getSeconds())}`;
+      const infoId = add(`<< /Title (${pdfStr(toWinAnsi(info.title || 'Document'))}) ` +
+        `/Creator (Student Support Strategies) /Producer (Student Support Strategies) /CreationDate (${stamp}) >>`);
+
+      let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
+      const offsets = [];
+      objs.forEach((o, i) => { offsets.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+      const xref = out.length;
+      out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      offsets.forEach(o => { out += String(o).padStart(10, '0') + ' 00000 n \n'; });
+      out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${infoId} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+
+      const bytes = new Uint8Array(out.length);
+      for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 0xFF;
+      return bytes;
+    }
+
+    async function create(markdown, opts) {
+      opts = opts || {};
+      const tokens = marked.lexer(markdown, { gfm: true });
+      const hrefs = new Set();
+      let title = '';
+      marked.walkTokens(tokens, t => {
+        if (t.type === 'image' && t.href) hrefs.add(t.href);
+        if (!title && t.type === 'heading') title = t.text;
+      });
+      const images = hrefs.size ? await loadImages(Array.from(hrefs)) : {};
+      const doc = newDoc(images);
+      renderBlocks(doc, tokens, { x: M_L, width: CONTENT_W, size: BODY_SIZE, color: C_TEXT, listDepth: 0 });
+      // drop a trailing blank page if one was started but never used
+      if (doc.pages.length > 1 && !doc.page.ops.length) doc.pages.pop();
+      return assemble(doc, { title: stripTags(title) || 'Student Support Strategies', footerLeft: opts.footerLeft });
+    }
+
+    return { create };
+  })();
+</script>
+</body>
+</html>

@@ -100,7 +100,19 @@
             margin-right: 10px;
         }
         select[multiple] {
-            height: 120px;
+            height: 260px;
+        }
+        .copy-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+        #copy-btn {
+            font-size: 1em;
+            padding: 10px 20px;
+        }
+        #copy-btn.copied {
+            background-color: #27ae60;
         }
         td {
         	padding: 0 30px;
@@ -289,18 +301,42 @@
                         <option value="a primary care provider">Primary Care Provider</option>
                         <option value="dentistry">Dentistry</option>
                         <option value="a vision provider">Vision Provider</option>
-			<option value="audiology">Audiology</option>
-                        <option value="neurology">Neurology</option>
-                        <option value="gastroenterology">Gastroenterology</option>
-			<option value="endocrinology">Endocrinology</option>
+                        <option value="adolescent medicine">Adolescent Medicine</option>
+                        <option value="allergy and immunology">Allergy / Immunology</option>
+                        <option value="applied behavior analysis (ABA) therapy">Applied Behavior Analysis (ABA)</option>
+                        <option value="audiology">Audiology</option>
                         <option value="cardiology">Cardiology</option>
-                        <option value="pulmonology">Pulmonology</option>
-                        <option value="orthopedics">Orthopedics</option>
-                        <option value="ENT">ENT</option>
-                        <option value="mental health provider">Mental Health Provider</option>
-                        <option value="speech therapy">Speech Therapy</option>
+                        <option value="craniofacial and plastic surgery">Craniofacial / Plastic Surgery</option>
+                        <option value="dermatology">Dermatology</option>
+                        <option value="developmental pediatrics">Developmental Pediatrics</option>
+                        <option value="endocrinology">Endocrinology</option>
+                        <option value="ENT">ENT (Otolaryngology)</option>
+                        <option value="feeding therapy">Feeding Therapy</option>
+                        <option value="gastroenterology">Gastroenterology</option>
+                        <option value="general surgery">General Surgery</option>
+                        <option value="genetics">Genetics</option>
+                        <option value="hematology/oncology">Hematology / Oncology</option>
+                        <option value="home health nursing">Home Health Nursing</option>
+                        <option value="infectious disease">Infectious Disease</option>
+                        <option value="a mental health provider">Mental Health Provider</option>
+                        <option value="nephrology">Nephrology</option>
+                        <option value="neurology">Neurology</option>
+                        <option value="neurosurgery">Neurosurgery</option>
+                        <option value="a dietitian">Nutrition / Dietitian</option>
                         <option value="occupational therapy">Occupational Therapy</option>
+                        <option value="ophthalmology">Ophthalmology</option>
+                        <option value="orthopedics">Orthopedics</option>
+                        <option value="orthotics and prosthetics">Orthotics / Prosthetics</option>
+                        <option value="pain management">Pain Management</option>
+                        <option value="palliative care">Palliative Care</option>
+                        <option value="physical medicine and rehabilitation">Physical Medicine &amp; Rehabilitation</option>
                         <option value="physical therapy">Physical Therapy</option>
+                        <option value="psychiatry">Psychiatry</option>
+                        <option value="pulmonology">Pulmonology</option>
+                        <option value="rheumatology">Rheumatology</option>
+                        <option value="sleep medicine">Sleep Medicine</option>
+                        <option value="speech therapy">Speech Therapy</option>
+                        <option value="urology">Urology</option>
                     </select>
                     <small>Hold Ctrl to select multiple options</small>
                 </div>
@@ -328,6 +364,9 @@
             
             <!-- Result Textarea -->
             <textarea id="resultTextarea" placeholder="Health information summary will appear here after clicking the button above." rows="10"></textarea>
+            <div class="copy-row">
+                <button type="button" id="copy-btn">📋 Copy to Clipboard</button>
+            </div>
         </form>
     </div>
 
@@ -629,6 +668,40 @@
             
             // Display the paragraph in the textarea
             document.getElementById('resultTextarea').value = paragraph;
+        });
+
+        // Copy summary to clipboard
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            const ta = document.getElementById('resultTextarea');
+            const btn = this;
+            if (!ta.value.trim()) {
+                alert('Please generate the health information summary first.');
+                return;
+            }
+            const succeed = () => {
+                btn.textContent = '✅ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy to Clipboard';
+                    btn.classList.remove('copied');
+                }, 2500);
+            };
+            const fallback = () => {
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                try {
+                    if (!document.execCommand('copy')) throw new Error('copy failed');
+                    window.getSelection().removeAllRanges();
+                    succeed();
+                } catch (e) {
+                    alert('Copy failed. Please select the text manually and press Ctrl+C.');
+                }
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(ta.value).then(succeed).catch(fallback);
+            } else {
+                fallback();
+            }
         });
 
         // Allow Enter key to add diagnosis

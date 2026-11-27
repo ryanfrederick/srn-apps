@@ -12,7 +12,7 @@ in HTML and JavaScript in order to run on restricted computers with access to a 
 | Contacts | Contact manager designed to suports nurses with multiple sites. The file generated is also used for an emailer to determine nurses at school to automatically add a nurse to CC for automated communication. |
 | Illness Tracker | Simple program to add student schedules to cross-reference contacts with reportable illness. |
 | STB Emailer | Program to generate individual emails from a list and CC idividuals from "Contacts" file. |
-| Paraprofessional Support Plan | Support plan builder for paraprofessional using common charateristics. |
+| Student Support Strategies | Support strategies document builder for paraprofessionals using common characteristics (health, nursing delegation, mobility, social/emotional, safety, communication). Includes a document preview and one-click PDF download, fully offline. |
 | CSV Formatter | ... |
 | CSV Converter | ... |
 
