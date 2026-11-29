@@ -82,3 +82,12 @@ This tool converts a class roster CSV into the files needed after a CPR or Stop 
 
 ### Usage
 Open the file in your browser and choose a CSV file with the columns "First Name," "Last Name," "Email," and "Site." The columns may be in any order, and similar names such as "School" or "Email Address" also work. The program shows how many students were loaded and marks anyone missing a name or email with ⚠. All students are selected by default; uncheck anyone who should not be included. Choose the output format and click "Download CSV." The file is saved as `CPR-YYYYMMDD.csv` or `STB-YYYYMMDD.csv`.
+
+## License
+Copyright (C) 2026 Bob Frederick.
+
+srn-apps is free software, released under the GNU General Public License, version 2 or (at your option) any later version (`GPL-2.0-or-later`). The full license text is in [`COPYING`](COPYING).
+
+Two applications include small third-party libraries under the MIT License: `contacts.html` (qrcode-generator) and `student-support-strategies.html` (marked). [`LICENSES.md`](LICENSES.md) lists the license of every application and the full text of each third-party license.
+
+These tools are provided without any warranty.

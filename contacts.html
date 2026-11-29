@@ -1,4 +1,27 @@
 <!DOCTYPE html>
+<!--
+  Contacts - part of srn-apps
+  Copyright (C) 2026  Bob Frederick
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program (see the file COPYING). If not, see
+  <https://www.gnu.org/licenses/>.
+
+  This file also contains third-party code that keeps its own license:
+    qrcode-generator by Kazuhiko Arase (MIT License)
+  See LICENSES.md for details and the full license text.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -513,7 +536,10 @@
 <script>
 /* ============================================================
    QR Code Generator — qrcode-generator by Kazuhiko Arase
+   Copyright (c) 2009 Kazuhiko Arase
    MIT License  https://github.com/kazuhikoarase/qrcode-generator
+   Third-party code, not covered by the GPL notice at the top of this
+   file. Full license text: LICENSES.md. Ends at "App Code" below.
    ============================================================ */
 var qrcode = (function() {
   var qrcode = function(typeNumber, errorCorrectionLevel) {
