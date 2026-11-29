@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>STB Certificate Emailer</title>
+  <title>Bulk Emailer</title>
   <script src="contacts.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -86,20 +86,52 @@
     #rn-setup button:hover {
         background-color: #e0a800;
     }
+
+    /* ── Message editor ── */
+    #message {
+      background: #fff; border-radius: 10px; padding: 20px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12); width: 560px; max-width: 100%;
+      margin-top: 24px;
+    }
+    #message h3 { margin: 0 0 12px; font-size: 15px; }
+    #message .field label { margin-bottom: 4px; }
+    #message input[type=text], #message select, #message textarea {
+      width: 100%; font: inherit; font-size: 14px; padding: 7px 9px;
+      border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #222;
+    }
+    #message textarea { min-height: 180px; resize: vertical; line-height: 1.4; }
+    #message input:focus, #message select:focus, #message textarea:focus {
+      outline: none; border-color: #0055bb; box-shadow: 0 0 0 2px #d6e4f7;
+    }
+    .saved-row { display: flex; gap: 6px; }
+    .saved-row select { flex: 1; min-width: 0; }
+    .btn-sm {
+      padding: 6px 12px; border: 1px solid #ccc; border-radius: 6px;
+      background: #f5f5f5; color: #333; font-size: 13px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-sm:hover { background: #e8e8e8; }
+    .btn-sm.danger { color: #a00; }
+    .btn-sm:disabled { opacity: .5; cursor: default; }
+    .hint { font-size: 12px; color: #777; margin-top: 4px; }
+    .hint code { background: #f0f2f5; padding: 0 4px; border-radius: 3px; }
+    .signature { font-size: 13px; color: #555; margin-top: 6px; white-space: pre-line;
+      border-left: 3px solid #e0e0e0; padding-left: 8px; }
+    .signature.missing { color: #b06000; }
+    #msg-status { font-size: 12px; color: #0a7a3a; min-height: 1em; margin-top: 6px; }
   </style>
 </head>
 <body>
 
 <div id="loader">
   <div id="rn-setup" style="display:none;">
-    <p><strong>Setup Required:</strong> Your name is not yet configured for this form. Please enter them below so they can be included in the generated health summary signature.</p>
+    <p><strong>Setup Required:</strong> Your name is not yet configured for this form. Please enter it below so it can be added as the signature on each email.</p>
     <div class="form-group">
         <label for="rn-input">Your Name (e.g. Jane Smith, RN):</label>
         <input type="text" id="rn-input" placeholder="Jane Smith, RN">
     </div>
     <button type="button" id="rn-setup-btn">Save &amp; Continue</button>
   </div>
-  <h1>STB Certificate Emailer</h1>
+  <h1>Bulk Emailer</h1>
   <label for="csvFile">Select a CSV file to begin</label><br><br>
   <input type="file" id="csvFile" accept=".csv">
 </div>
@@ -133,11 +165,42 @@
   <button class="btn-restart" onclick="restart()">Load another CSV</button>
 </div>
 
+<div id="message">
+  <h3>Message</h3>
+  <div class="field">
+    <label for="msg-saved">Saved messages</label>
+    <div class="saved-row">
+      <select id="msg-saved"></select>
+      <button type="button" class="btn-sm" id="msg-load">Load</button>
+      <button type="button" class="btn-sm danger" id="msg-delete">Delete</button>
+    </div>
+  </div>
+  <div class="field">
+    <label for="msg-subject">Subject</label>
+    <input type="text" id="msg-subject">
+  </div>
+  <div class="field">
+    <label for="msg-body">Body</label>
+    <textarea id="msg-body"></textarea>
+    <div class="hint">Use <code>{first}</code>, <code>{last}</code> or <code>{school}</code> to fill in each recipient's details.</div>
+    <div class="signature" id="msg-signature"></div>
+  </div>
+  <div class="saved-row">
+    <input type="text" id="msg-name" placeholder="Name for this message, e.g. STB certificate">
+    <button type="button" class="btn-sm" id="msg-save">Save message</button>
+    <button type="button" class="btn-sm" id="msg-reset">Reset to default</button>
+  </div>
+  <div class="saved-row" style="margin-top:8px">
+    <button type="button" class="btn-sm" id="msg-set-default">Set as default</button>
+    <button type="button" class="btn-sm" id="msg-restore-default">Restore original default</button>
+  </div>
+  <div id="msg-status"></div>
+</div>
+
 <script>
 // ── Email template ─────────────────────────────────────────────────────────────
 const urlParams = new URLSearchParams(window.location.search);
 const rn = urlParams.get('rn');
-const SUBJECT = "Stop the Bleed Certificate";
 
 // Show setup form if rn is not set
 if (!rn) {
@@ -156,13 +219,165 @@ document.getElementById('rn-setup-btn').addEventListener('click', function() {
         window.location.search = params.toString();
 });
 
-function buildBody(firstName, rn) {
-  return `${firstName},\r\n\r\n
-  Thank you for attending our Academy District 20 Stop the Bleed course. I have attached your certificate and included your school nurse as appropriate.
+// ── Message templates (editable, saved in this browser) ───────────────────────
+const ORIGINAL_DEFAULT = {
+  subject: "Stop the Bleed Certificate",
+  body: "{first},\n\n"
+      + "Thank you for attending our Academy District 20 Stop the Bleed course. "
+      + "I have attached your certificate and included your school nurse as appropriate.\n\n"
+      + "Best regards,"
+};
+const SAVED_KEY = "stbEmailer.savedMessages";   // [{ name, subject, body }]
+const DRAFT_KEY = "stbEmailer.currentMessage";  // { subject, body }
+const DEFAULT_KEY = "stbEmailer.defaultMessage"; // { subject, body } chosen with "Set as default"
 
-  Best regards,
+// The default is the user's own if they set one, otherwise the original text.
+function defaultMessage() {
+  const d = readJSON(DEFAULT_KEY, null);
+  return (d && typeof d.body === "string") ? d : ORIGINAL_DEFAULT;
+}
+function hasCustomDefault() { return defaultMessage() !== ORIGINAL_DEFAULT; }
 
-  ${rn}`;
+const msgSubject = document.getElementById("msg-subject");
+const msgBody = document.getElementById("msg-body");
+const msgSaved = document.getElementById("msg-saved");
+const msgName = document.getElementById("msg-name");
+
+function readJSON(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+  catch (e) { return fallback; }
+}
+function writeJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (e) { return false; }
+}
+function savedMessages() {
+  const list = readJSON(SAVED_KEY, []);
+  return Array.isArray(list) ? list.filter(m => m && typeof m.name === "string") : [];
+}
+
+function flashMsg(text) {
+  const el = document.getElementById("msg-status");
+  el.textContent = text;
+  setTimeout(() => { if (el.textContent === text) el.textContent = ""; }, 2500);
+}
+
+function refreshSavedList(selectName) {
+  const list = savedMessages();
+  msgSaved.innerHTML = "";
+  const def = new Option("Default message", "");
+  msgSaved.add(def);
+  list.forEach(m => msgSaved.add(new Option(m.name, m.name)));
+  msgSaved.value = list.some(m => m.name === selectName) ? selectName : "";
+  document.getElementById("msg-delete").disabled = msgSaved.value === "";
+}
+
+function setMessage(m) {
+  msgSubject.value = m.subject || "";
+  msgBody.value = m.body || "";
+  onMessageChange();
+}
+
+function onMessageChange() {
+  writeJSON(DRAFT_KEY, { subject: msgSubject.value, body: msgBody.value });
+  // keep the current recipient's email link up to date
+  if (rows.length && index < rows.length && document.getElementById("card").style.display === "block") {
+    showCard(index);
+  }
+}
+
+function renderSignature() {
+  const el = document.getElementById("msg-signature");
+  if (rn) { el.textContent = "Signed automatically:\n" + rn; el.className = "signature"; }
+  else { el.textContent = "Enter your name above so it can be added as the signature."; el.className = "signature missing"; }
+}
+
+msgSubject.addEventListener("input", onMessageChange);
+msgBody.addEventListener("input", onMessageChange);
+msgSaved.addEventListener("change", () => {
+  document.getElementById("msg-delete").disabled = msgSaved.value === "";
+  if (msgSaved.value) msgName.value = msgSaved.value;
+});
+
+document.getElementById("msg-load").addEventListener("click", () => {
+  const name = msgSaved.value;
+  const m = name ? savedMessages().find(x => x.name === name) : defaultMessage();
+  if (!m) return;
+  setMessage(m);
+  msgName.value = name;
+  flashMsg("Loaded " + (name ? '"' + name + '"' : "the default message"));
+});
+
+document.getElementById("msg-save").addEventListener("click", () => {
+  const name = msgName.value.trim();
+  if (!name) { alert("Type a name for this message first."); msgName.focus(); return; }
+  const list = savedMessages();
+  const existing = list.findIndex(m => m.name === name);
+  if (existing >= 0 && !confirm('Replace the saved message "' + name + '"?')) return;
+  const entry = { name, subject: msgSubject.value, body: msgBody.value };
+  if (existing >= 0) list[existing] = entry; else list.push(entry);
+  list.sort((a, b) => a.name.localeCompare(b.name));
+  if (!writeJSON(SAVED_KEY, list)) { alert("Could not save: browser storage is full or blocked."); return; }
+  refreshSavedList(name);
+  flashMsg('Saved "' + name + '"');
+});
+
+document.getElementById("msg-delete").addEventListener("click", () => {
+  const name = msgSaved.value;
+  if (!name || !confirm('Delete the saved message "' + name + '"?')) return;
+  writeJSON(SAVED_KEY, savedMessages().filter(m => m.name !== name));
+  refreshSavedList("");
+  if (msgName.value === name) msgName.value = "";
+  flashMsg('Deleted "' + name + '"');
+});
+
+document.getElementById("msg-reset").addEventListener("click", () => {
+  if (!confirm("Replace the subject and body with the default message?")) return;
+  setMessage(defaultMessage());
+  msgName.value = "";
+  refreshSavedList("");
+});
+
+function syncRestoreButton() {
+  document.getElementById("msg-restore-default").hidden = !hasCustomDefault();
+}
+
+document.getElementById("msg-set-default").addEventListener("click", () => {
+  if (!msgBody.value.trim()) { alert("The body is empty. Type a message before making it the default."); return; }
+  if (!confirm("Make the current subject and body the default message?")) return;
+  if (!writeJSON(DEFAULT_KEY, { subject: msgSubject.value, body: msgBody.value })) {
+    alert("Could not save: browser storage is full or blocked."); return;
+  }
+  syncRestoreButton();
+  flashMsg("Saved as the default message");
+});
+
+document.getElementById("msg-restore-default").addEventListener("click", () => {
+  if (!confirm("Go back to the original default message? Your custom default will be removed.")) return;
+  try { localStorage.removeItem(DEFAULT_KEY); } catch (e) {}
+  syncRestoreButton();
+  setMessage(ORIGINAL_DEFAULT);
+  msgName.value = "";
+  refreshSavedList("");
+  flashMsg("Original default restored");
+});
+
+function fillTokens(text, row) {
+  const school = (row.school || "").replace(/^Academy District 20:\s*/i, "");
+  return text
+    .replace(/\{first\}/gi, row.fname || "")
+    .replace(/\{last\}/gi, row.lname || "")
+    .replace(/\{school\}/gi, school);
+}
+
+function buildSubject(row) {
+  return fillTokens(msgSubject.value.trim() || defaultMessage().subject || ORIGINAL_DEFAULT.subject, row);
+}
+
+function buildBody(row, rn) {
+  let body = fillTokens(msgBody.value, row).replace(/\s+$/, "");
+  if (rn) body += "\n\n" + rn;
+  return body.replace(/\r?\n/g, "\r\n");
 }
 
 
@@ -258,9 +473,9 @@ let rows = [], index = 0, sentCount = 0;
 function buildMailto(row, nurses, rn) {
   const ccEmails = nurses.map(n => n.email);
   let href = "mailto:" + encodeURIComponent(row.email);
-  href += "?subject=" + encodeURIComponent(SUBJECT);
+  href += "?subject=" + encodeURIComponent(buildSubject(row));
   if (ccEmails.length > 0) href += "&cc=" + encodeURIComponent(ccEmails.join(","));
-  href += "&body=" + encodeURIComponent(buildBody(row.fname, rn));
+  href += "&body=" + encodeURIComponent(buildBody(row, rn));
   return href;
 }
 
@@ -343,6 +558,12 @@ document.getElementById("csvFile").addEventListener("change", function (e) {
   };
   reader.readAsText(file);
 });
+
+// ── Start-up: restore the last message being worked on ───────────────────────
+setMessage(readJSON(DRAFT_KEY, defaultMessage()));
+syncRestoreButton();
+refreshSavedList("");
+renderSignature();
 </script>
 </body>
 </html>

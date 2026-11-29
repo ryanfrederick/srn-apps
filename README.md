@@ -11,10 +11,10 @@ in HTML and JavaScript in order to run on restricted computers with access to a 
 | Health Information | Collects standard health information and generates a summary. Allows you to edit it before copying and pasting it elsewhere. |
 | Contacts | Contact manager designed to support nurses with multiple sites. The file generated is also used for an emailer to determine nurses at school to automatically add a nurse to CC for automated communication. |
 | Illness Tracker | Simple program to add student schedules to cross-reference contacts with reportable illness. |
-| STB Emailer | Program to generate individual emails from a list and CC individuals from "Contacts" file. |
+| Bulk Emailer | Sends an editable, saved email message to each person on a list one at a time, and CCs their school nurse from the "Contacts" file. |
 | Student Support Strategies | Builds a support strategies document for paraprofessionals using common student characteristics. Preview the document and download it as a PDF. |
 | CSV Formatter | Turns a CSV list of names into code-ready lines for the Illness Tracker teacher list or an ePass name/email list. |
-| CSV Converter | Converts a class roster CSV into the Red Cross CPR upload format or the format used by the STB Emailer. |
+| CSV Converter | Converts a class roster CSV into the Red Cross CPR upload format or the format used by the Bulk Emailer. |
 
 ## Accommodations
 This generates an email to send to teachers with a list of common supports for students. It does not populate the 'To: ' section of the email, allowing the user to manually add recipients.
@@ -51,13 +51,15 @@ If you would like to add in your teacher information find the example code block
 ```
 Open the application and add the pertinent data. Once students are added you can save the json file to load for future use. Consider saving copies of the file with dates so that you can easily roll back if a mistake was made. By default it shows classrooms where there are 2 or more contacts of the same illnesses. You may select "Low Risk" or Green filter to show teachers that have reportable illness greater than 0 in their classroom for each class period. You can search and replace [SCHOOL ID] with your school letters, but this is purely aesthetic.
 
-## STB Emailer
-This program sends Stop the Bleed (STB) certificate emails one at a time from a list of attendees. For each person it opens a pre-written email in your desktop email client and automatically CCs the school nurse for that person's school. It uses the "contacts.js" file from the Contacts program to find the nurse, so "contacts.js" must be in the same folder as this program. Administrative sites (administration center, transportation, etc.) are not CC'd.
+## Bulk Emailer
+This program sends an email one at a time to each person on a list, such as Stop the Bleed (STB) certificate emails to class attendees. For each person it opens the message in your desktop email client and automatically CCs the school nurse for that person's school. It uses the "contacts.js" file from the Contacts program to find the nurse, so put "contacts.js" in the same folder as this program. Without it, emails still open but no nurse is CC'd. Administrative sites (administration center, transportation, etc.) are not CC'd.
 
 ### Usage
 Open the file in your browser. The first time, enter your name (this is the signature line of the email) and click "Save & Continue." Bookmark the page to save your name for future use. The variables are set in the URL.
 
 Select a CSV file with the columns `lname,fname,email,school`. The CSV Converter can create this file for you with the "STB" output format. One person is shown at a time with their email, school, and the nurse that will be CC'd. Click "Open Email" to open the email, attach the person's certificate, and send it. The program moves to the next person automatically. Use "Skip" or "Back" to move through the list without opening an email. An orange button means no nurse was found or the match is uncertain, so check the CC line before sending.
+
+Edit the subject and body in the "Message" box. Type `{first}`, `{last}` or `{school}` to fill in each person's details. Your name is added as the signature automatically. To keep a message for later, type a name and click "Save message"; pick it from "Saved messages" and click "Load" to use it again. "Set as default" makes the current message the default, and "Restore original default" goes back to the built-in Stop the Bleed message. Saved messages are stored in your browser, so they are only available on the computer and browser where you saved them.
 
 ## Student Support Strategies
 This tool builds a Student Support Strategies document to help paraprofessionals support students with special needs. It covers student demographics and contacts, health, nursing training and delegation, mobility, social/emotional needs, safety, and communication. The document is written in Markdown, can be previewed as a formatted document, and can be downloaded as a PDF. Everything works offline, including the preview and PDF.
