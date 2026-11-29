@@ -191,14 +191,21 @@ function jaccard(a, b) {
   return union === 0 ? 0 : inter / union;
 }
 
+// contacts.js may be missing or empty; treat that as "no contacts" so emails
+// still open, just without a nurse CC.
+const CONTACTS = (typeof CONTACTS_DATA !== "undefined" && Array.isArray(CONTACTS_DATA))
+  ? CONTACTS_DATA.filter(c => c && Array.isArray(c.sites))
+  : [];
+
 function findNurses(csvSchool) {
   if (isAdminSite(csvSchool)) return { nurses: [], score: 1, admin: true };
+  if (CONTACTS.length === 0) return { nurses: [], score: 0, admin: false };
 
   const shortName = csvSchool.replace(/^Academy District 20:\s*/i, "").trim();
   const schoolTokens = tokenize(shortName);
   if (schoolTokens.length === 0) return { nurses: [], score: 0, admin: false };
 
-  const scored = CONTACTS_DATA.map(contact => {
+  const scored = CONTACTS.map(contact => {
     const best = contact.sites.reduce((max, site) => {
       if (!site.title) return max;
       const s = jaccard(schoolTokens, tokenize(site.title));
@@ -275,7 +282,8 @@ function showCard(i) {
     nurseEl.innerHTML = '<span class="none">Admin site — no CC</span>';
     btn.className = "btn btn-open";
   } else if (nurses.length === 0) {
-    nurseEl.innerHTML = '<span class="none">No nurse found</span>';
+    nurseEl.innerHTML = '<span class="none">No nurse found'
+      + (CONTACTS.length === 0 ? ' (no contacts loaded)' : '') + '</span>';
     btn.className = "btn btn-open caution";
   } else {
     nurseEl.innerHTML = nurses.map(n =>
