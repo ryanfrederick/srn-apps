@@ -560,6 +560,14 @@
 
   <div class="sub-label">Behavioral Interventions</div>
   <div class="checkbox-grid" id="interventions-grid"></div>
+
+  <hr class="divider">
+
+  <div class="form-group">
+    <label for="socemot-notes">Additional Social / Emotional Notes</label>
+    <textarea id="socemot-notes" style="min-height:80px"
+      placeholder="Describe de-escalation strategies that work, reinforcers, peer interaction considerations, counseling supports, or other social/emotional details not listed above..."></textarea>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════
@@ -573,6 +581,14 @@
 
   <div class="sub-label">Recommended Safety Supports</div>
   <div class="checkbox-grid" id="safety-grid"></div>
+
+  <hr class="divider">
+
+  <div class="form-group">
+    <label for="safety-notes">Additional Safety Notes</label>
+    <textarea id="safety-notes" style="min-height:80px"
+      placeholder="Describe elopement history, emergency procedures, supervision requirements, environmental modifications, or other safety details not listed above..."></textarea>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════
@@ -586,6 +602,14 @@
 
   <div class="sub-label">Communication Interventions &amp; Considerations</div>
   <div class="checkbox-grid" id="communication-grid"></div>
+
+  <hr class="divider">
+
+  <div class="form-group">
+    <label for="communication-notes">Additional Communication Notes</label>
+    <textarea id="communication-notes" style="min-height:80px"
+      placeholder="Describe AAC device details, preferred communication methods, SLP recommendations, signs/gestures used, or other communication details not listed above..."></textarea>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════
@@ -2960,6 +2984,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
     "PECS (Picture Exchange Communication System)",
     "Communication board or picture card system",
     "Sign language / manual signs (specify system)",
+    "Accept all forms of communication",
     "Use simple language and short sentences",
     "Allow extended wait time for processing (10+ seconds)",
     "Repeat or rephrase instructions without frustration",
@@ -3077,6 +3102,12 @@ if(__exports != exports)module.exports = exports;return module.exports}));
     return text || '_None provided_';
   }
 
+  // Notes fields: end each line with <br> so line breaks survive Markdown rendering
+  function mdNotes(text) {
+    if (!text) return '_None provided_';
+    return text.split(/\r?\n/).map(l => l.trimEnd()).join('<br>\n');
+  }
+
   // ── Generate plan ────────────────────────────────
 
   function generatePlan() {
@@ -3110,8 +3141,11 @@ if(__exports != exports)module.exports = exports;return module.exports}));
     const allergies    = mdText(val('allergies'));
     const medications  = mdText(val('medications'));
     const triggers     = mdText(val('triggers'));
-    const nursingNotes = mdText(val('nursing-notes'));
-    const mobilityNotes = mdText(val('mobility-notes'));
+    const nursingNotes = mdNotes(val('nursing-notes'));
+    const mobilityNotes = mdNotes(val('mobility-notes'));
+    const socemotNotes  = mdNotes(val('socemot-notes'));
+    const safetyNotes   = mdNotes(val('safety-notes'));
+    const commNotes     = mdNotes(val('communication-notes'));
 
     const nursingList      = getChecked('nursing-grid');
     const behaviorList     = getChecked('behaviors-grid');
@@ -3204,6 +3238,10 @@ ${triggers}
 
 ${mdList(interventionList)}
 
+### Additional Social / Emotional Notes
+
+${socemotNotes}
+
 ---
 
 ## Safety
@@ -3212,6 +3250,10 @@ ${mdList(interventionList)}
 
 ${mdList(safetyList)}
 
+### Additional Safety Notes
+
+${safetyNotes}
+
 ---
 
 ## Communication
@@ -3219,6 +3261,10 @@ ${mdList(safetyList)}
 ### Communication Interventions & Considerations
 
 ${mdList(commList)}
+
+### Additional Communication Notes
+
+${commNotes}
 
 ---
 
