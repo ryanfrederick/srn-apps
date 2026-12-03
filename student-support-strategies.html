@@ -3108,12 +3108,52 @@ if(__exports != exports)module.exports = exports;return module.exports}));
     return text.split(/\r?\n/).map(l => l.trimEnd()).join('<br>\n');
   }
 
+  // Date of Birth: accept MMDDYYYY, MMDDYY, or M/D/YYYY, M-D-YY, etc. → MM/DD/YYYY
+  function formatDate(raw) {
+    const s = (raw || '').trim();
+    if (!s) return '';
+    let m, d, y;
+    const digits = s.replace(/\D/g, '');
+    if (/^\d+$/.test(s) && (digits.length === 8 || digits.length === 6)) {
+      m = digits.slice(0, 2); d = digits.slice(2, 4); y = digits.slice(4);
+    } else {
+      const parts = s.split(/[\/\-.\s]+/);
+      if (parts.length !== 3 || !parts.every(p => /^\d+$/.test(p))) return s;
+      [m, d, y] = parts;
+    }
+    if (y.length === 2) {
+      const curYY = new Date().getFullYear() % 100;
+      y = (parseInt(y, 10) > curYY ? '19' : '20') + y;
+    }
+    if (y.length !== 4) return s;
+    const mi = parseInt(m, 10), di = parseInt(d, 10), yi = parseInt(y, 10);
+    const dt = new Date(yi, mi - 1, di);
+    if (dt.getFullYear() !== yi || dt.getMonth() !== mi - 1 || dt.getDate() !== di) return s;
+    return `${String(mi).padStart(2, '0')}/${String(di).padStart(2, '0')}/${y}`;
+  }
+
+  // Phone: a 10-digit number (optionally with leading 1) → (555) 123-4567
+  function formatPhone(raw) {
+    const s = (raw || '').trim();
+    let digits = s.replace(/\D/g, '');
+    if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
+    if (digits.length !== 10 || /[^\d\s()\-.+]/.test(s)) return s;
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  }
+
+  // Reformat as the user leaves each field
+  [['dob', formatDate], ['parent1-phone', formatPhone], ['parent2-phone', formatPhone]]
+    .forEach(([id, fn]) => {
+      const el = document.getElementById(id);
+      el.addEventListener('blur', () => { el.value = fn(el.value); });
+    });
+
   // ── Generate plan ────────────────────────────────
 
   function generatePlan() {
     const studentName  = val('student-name') || '[Student Name]';
     const grade        = val('grade')        || '[Grade]';
-    const dobRaw = val('dob');
+    const dobRaw = formatDate(val('dob'));
     let dobDisplay = '[Date of Birth]';
     if (dobRaw) {
       const parts = dobRaw.split('/');
@@ -3132,15 +3172,15 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 
     const parent1Rel   = val('parent1-rel')   || 'Mother';
     const parent1Name  = val('parent1-name')  || '—';
-    const parent1Phone = val('parent1-phone') || '—';
+    const parent1Phone = formatPhone(val('parent1-phone')) || '—';
     const parent2Rel   = val('parent2-rel')   || 'Father';
     const parent2Name  = val('parent2-name')  || '—';
-    const parent2Phone = val('parent2-phone') || '—';
+    const parent2Phone = formatPhone(val('parent2-phone')) || '—';
 
-    const diagnoses    = mdText(val('diagnoses'));
-    const allergies    = mdText(val('allergies'));
-    const medications  = mdText(val('medications'));
-    const triggers     = mdText(val('triggers'));
+    const diagnoses    = mdNotes(val('diagnoses'));
+    const allergies    = mdNotes(val('allergies'));
+    const medications  = mdNotes(val('medications'));
+    const triggers     = mdNotes(val('triggers'));
     const nursingNotes = mdNotes(val('nursing-notes'));
     const mobilityNotes = mdNotes(val('mobility-notes'));
     const socemotNotes  = mdNotes(val('socemot-notes'));
