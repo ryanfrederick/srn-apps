@@ -62,6 +62,17 @@
       box-sizing: border-box;
       margin-bottom: 10px;
     }
+    .intro { text-align: center; margin: 0 0 12px; }
+    .help {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .help summary { cursor: pointer; font-weight: bold; }
+    .help li { margin: 4px 0; }
     .copy-msg {
       color: green;
       font-weight: bold;
@@ -74,6 +85,27 @@
 </head>
 <body>
   <h1>CSV Formatter</h1>
+  <p class="intro">Turns a CSV list of names into lines you can paste into the source code of the Illness Tracker or ePass.</p>
+  <details class="help">
+    <summary>How to use</summary>
+    <ol>
+      <li>Choose the format:
+        <ul>
+          <li><strong>Illness Tracker</strong>: lines like <code>'Lastname, Firstname',</code> for the teacher list.</li>
+          <li><strong>ePass</strong>: lines like <code>{ name: "Lastname, Firstname", email: "name@example.com" },</code></li>
+        </ul>
+      </li>
+      <li>Choose a CSV file with each person's last name, first name, and email (email is only needed for ePass).
+        <ul>
+          <li>With a header row (such as "Last Name, First Name, Email"), the columns can be in any order.</li>
+          <li>Without a header row, the columns must be in the order: last name, first name, email.</li>
+        </ul>
+      </li>
+      <li>Check the result in the box below. Changing the format redoes the same file.</li>
+      <li>Click <strong>Copy to Clipboard</strong> and paste the lines into the program's source code.</li>
+    </ol>
+    <p>Your file stays on this computer; nothing is uploaded.</p>
+  </details>
 
   <div class="controls">
     <label for="mode">Format:</label>

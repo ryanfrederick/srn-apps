@@ -82,6 +82,23 @@
             color: #b45309;
             font-weight: bold;
         }
+        .intro {
+            margin: 0 0 10px 0;
+        }
+        .help {
+            background: #f7f7f7;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        .help summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .help li {
+            margin: 4px 0;
+        }
         button:disabled {
             background-color: #cccccc;
             cursor: not-allowed;
@@ -91,7 +108,24 @@
 <body>
     <div class="container">
         <h1>CSV Converter</h1>
-        
+        <p class="intro">Converts a class roster CSV into the file needed after a CPR or Stop the Bleed class.</p>
+        <details class="help">
+            <summary>How to use</summary>
+            <ol>
+                <li>Choose a CSV file whose first row has the column names <strong>First Name</strong>, <strong>Last Name</strong>, <strong>Email</strong>, and <strong>Site</strong>. The columns can be in any order, and similar names such as "School" or "Email Address" also work.</li>
+                <li>Check the message under the file box. Anyone missing a name or email is marked with ⚠.</li>
+                <li>All students are selected. Uncheck anyone who should not be included.</li>
+                <li>Choose the output format:
+                    <ul>
+                        <li><strong>ARC-CPR</strong>: a file to upload to the American Red Cross, with every selected student marked "Successful."</li>
+                        <li><strong>STB</strong>: a file for the Stop the Bleed bulk emailer (columns <code>lname,fname,email,school</code>).</li>
+                    </ul>
+                </li>
+                <li>Click <strong>Download CSV</strong>. In Chrome or Edge a "Save As" window opens so you can pick the folder; it remembers the last folder used for each format. Other browsers save to your Downloads folder. The file is named <code>CPR-YYYYMMDD.csv</code> or <code>STB-YYYYMMDD.csv</code>.</li>
+            </ol>
+            <p>Your file stays on this computer; nothing is uploaded.</p>
+        </details>
+
         <div class="section">
             <label for="fileInput">Choose CSV File:</label>
             <input type="file" id="fileInput" accept=".csv" />
@@ -310,16 +344,40 @@
                 });
             }
 
-            // Create download link
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            // CPR and STB files each remember their own last-used folder
+            saveFile(blob, filename, 'csv-converter-' + format, 'CSV file', { 'text/csv': ['.csv'] });
+        }
+
+        // Opens a "Save As" dialog where the browser supports it (Chrome, Edge), so the
+        // file can be saved straight to the right folder. The dialog remembers the last
+        // folder used for each pickerId. Other browsers save to the Downloads folder.
+        async function saveFile(blob, filename, pickerId, description, accept) {
+            if (window.showSaveFilePicker) {
+                try {
+                    const handle = await window.showSaveFilePicker({
+                        id: pickerId,
+                        suggestedName: filename,
+                        types: [{ description: description, accept: accept }]
+                    });
+                    const writable = await handle.createWritable();
+                    await writable.write(blob);
+                    await writable.close();
+                    return;
+                } catch (e) {
+                    if (e.name === 'AbortError') return;   // user clicked Cancel
+                    // any other problem: fall back to a normal download below
+                }
+            }
             const link = document.createElement('a');
             const url = URL.createObjectURL(blob);
-            link.setAttribute('href', url);
-            link.setAttribute('download', filename);
+            link.href = url;
+            link.download = filename;
             link.style.visibility = 'hidden';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         function escapeCSV(value) {

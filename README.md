@@ -49,7 +49,7 @@ If you would like to add in your teacher information find the example code block
             'Example, Teacher',
         ];
 ```
-Open the application and add the pertinent data. Once students are added you can save the json file to load for future use. Consider saving copies of the file with dates so that you can easily roll back if a mistake was made. By default it shows classrooms where there are 2 or more contacts of the same illnesses. You may select "Low Risk" or Green filter to show teachers that have reportable illness greater than 0 in their classroom for each class period. You can search and replace [SCHOOL ID] with your school letters, but this is purely aesthetic.
+Open the application and add the pertinent data. Once students are added you can save the json file to load for future use. In Chrome or Edge, "Save Data" opens a "Save As" window so you can choose the folder, and it remembers the last folder used; other browsers save to the Downloads folder. Consider saving copies of the file with dates so that you can easily roll back if a mistake was made. By default it shows classrooms where there are 2 or more contacts of the same illnesses. You may select "Low Risk" or Green filter to show teachers that have reportable illness greater than 0 in their classroom for each class period. You can search and replace [SCHOOL ID] with your school letters, but this is purely aesthetic.
 
 ## Bulk Emailer
 This program sends an email one at a time to each person on a list, such as Stop the Bleed (STB) certificate emails to class attendees. For each person it opens the message in your desktop email client and automatically CCs the school nurse for that person's school. It uses the "contacts.js" file from the Contacts program to find the nurse, so put "contacts.js" in the same folder as this program. Without it, emails still open but no nurse is CC'd. Administrative sites (administration center, transportation, etc.) are not CC'd.
@@ -81,7 +81,7 @@ Open the file in your browser. Choose the format and select a CSV file with each
 This tool converts a class roster CSV into the files needed after a CPR or Stop the Bleed class. "ARC-CPR" creates a file for uploading to the American Red Cross with each selected student marked "Successful." "STB" creates a file for the STB Emailer.
 
 ### Usage
-Open the file in your browser and choose a CSV file with the columns "First Name," "Last Name," "Email," and "Site." The columns may be in any order, and similar names such as "School" or "Email Address" also work. The program shows how many students were loaded and marks anyone missing a name or email with ⚠. All students are selected by default; uncheck anyone who should not be included. Choose the output format and click "Download CSV." The file is saved as `CPR-YYYYMMDD.csv` or `STB-YYYYMMDD.csv`.
+Open the file in your browser and choose a CSV file with the columns "First Name," "Last Name," "Email," and "Site." The columns may be in any order, and similar names such as "School" or "Email Address" also work. The program shows how many students were loaded and marks anyone missing a name or email with ⚠. All students are selected by default; uncheck anyone who should not be included. Choose the output format and click "Download CSV." In Chrome or Edge a "Save As" window opens so you can choose the folder, and it remembers the last folder used for each format; other browsers save to the Downloads folder. The file is named `CPR-YYYYMMDD.csv` or `STB-YYYYMMDD.csv`.
 
 ## License
 Copyright (C) 2026 Bob Frederick.

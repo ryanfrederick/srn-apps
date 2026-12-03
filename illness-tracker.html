@@ -706,15 +706,38 @@
 
             const jsonString = JSON.stringify(data, null, 2);
             const blob = new Blob([jsonString], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
+            const filename = `illness-tracker-${new Date().toISOString().split('T')[0]}.json`;
+            saveFile(blob, filename);
+        }
 
+        // Opens a "Save As" dialog where the browser supports it (Chrome, Edge), so the
+        // file can be saved straight to the right folder. The dialog remembers the last
+        // folder used. Other browsers save to the Downloads folder.
+        async function saveFile(blob, filename) {
+            if (window.showSaveFilePicker) {
+                try {
+                    const handle = await window.showSaveFilePicker({
+                        id: 'illness-tracker',
+                        suggestedName: filename,
+                        types: [{ description: 'Illness Tracker data', accept: { 'application/json': ['.json'] } }]
+                    });
+                    const writable = await handle.createWritable();
+                    await writable.write(blob);
+                    await writable.close();
+                    return;
+                } catch (e) {
+                    if (e.name === 'AbortError') return;   // user clicked Cancel
+                    // any other problem: fall back to a normal download below
+                }
+            }
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `illness-tracker-${new Date().toISOString().split('T')[0]}.json`;
+            a.download = filename;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         function loadData(event) {
