@@ -12,7 +12,7 @@ in HTML and JavaScript in order to run on restricted computers with access to a 
 | Contacts | Contact manager designed to support nurses with multiple sites. The file generated is also used for an emailer to determine nurses at school to automatically add a nurse to CC for automated communication. |
 | Illness Tracker | Simple program to add student schedules to cross-reference contacts with reportable illness. |
 | Bulk Emailer | Sends an editable, saved email message to each person on a list one at a time, and CCs their school nurse from the "Contacts" file. |
-| Student Support Strategies | Builds a support strategies document for paraprofessionals using common student characteristics. Preview the document and download it as a PDF. |
+| Student Support Strategies | Builds a support strategies document for paraprofessionals using common student characteristics. Preview the document, download it as a PDF or Markdown file, and reopen a saved Markdown file to refill the form. |
 | CSV Formatter | Turns a CSV list of names into code-ready lines for the Illness Tracker teacher list or an ePass name/email list. |
 | CSV Converter | Converts a class roster CSV into the Red Cross CPR upload format or the format used by the Bulk Emailer. |
 
@@ -67,7 +67,9 @@ This tool builds a Student Support Strategies document to help paraprofessionals
 ### Usage
 Open the file in your browser. Complete the student information and check the items that apply in each section. Add notes in the text boxes as needed. Click "Generate Student Support Strategies" to create the document in the text area at the bottom.
 
-You may edit the text directly in the "Edit Text" tab, or type or paste your own Markdown. Click "Preview Document" to see what the finished document will look like. Click "Download PDF" to save the document as a PDF file to your Downloads folder. You may also click "Copy to Clipboard" to paste the text elsewhere.
+You may edit the text directly in the "Edit Text" tab, or type or paste your own Markdown. Click "Preview Document" to see what the finished document will look like. Click "Download PDF" to save the document as a PDF file. In Chrome or Edge, "Download PDF" and "Download Markdown" open a "Save As" window so you can choose the folder, and it remembers the last folder used ("Open Markdown" also starts there); other browsers save to the Downloads folder. You may also click "Copy to Clipboard" to paste the text elsewhere.
+
+Click "Download Markdown" (Ctrl+S) to save an editable copy of the document as a .md file. Later, click "Open Markdown" (Ctrl+O) and choose that file to load it again: the document is placed in the text area and the form above is filled back in to match it, so you can make changes and generate an updated document. Checklist items that are not on the form (for example, ones typed by hand) stay in the document text but are not checked on the form; you will be told which ones so you can add them to a notes box.
 
 Note: Emoji and a few uncommon symbols are left out of the PDF. Pictures only appear in the PDF if they are embedded in the text; a picture linked to a file on the computer shows as "[Image: description]."
 

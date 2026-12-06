@@ -293,6 +293,10 @@
     .output-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-pdf { background: #dc2626; }
     .btn-pdf:hover { background: #b91c1c; }
+    .btn-md { background: #3b82f6; }
+    .btn-md:hover { background: #1d4ed8; }
+    .btn-open { background: #64748b; }
+    .btn-open:hover { background: #475569; }
 
     /* ── Edit / Preview tabs ── */
     .view-tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 14px; flex-wrap: wrap; }
@@ -632,6 +636,12 @@
       <button class="btn-copy" id="copy-btn" onclick="copyToClipboard()">
         📋 Copy to Clipboard
       </button>
+      <button class="btn-copy btn-open" id="open-btn" onclick="openMarkdown()" title="Open a saved Markdown (.md) file and fill in the form (Ctrl+O)">
+        📂 Open Markdown
+      </button>
+      <button class="btn-copy btn-md" id="md-btn" onclick="downloadMarkdown()" title="Save the document as a Markdown (.md) file (Ctrl+S)">
+        💾 Download Markdown
+      </button>
       <button class="btn-copy btn-pdf" id="pdf-btn" onclick="downloadPDF()">
         ⬇️ Download PDF
       </button>
@@ -646,10 +656,14 @@
   <textarea id="output-textarea"
     placeholder="Complete the form above and click 'Generate Student Support Strategies' to populate this document. You can also type or paste your own Markdown here."></textarea>
   <div id="output-preview" class="md-preview" hidden></div>
+  <input type="file" id="md-file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
 
   <p class="output-hint">
     Tip: You can change the text in <strong>Edit Text</strong>. Click <strong>Preview Document</strong> to see how it will look,
-    then <strong>Download PDF</strong> to save a PDF file (it goes to your <em>Downloads</em> folder).
+    then <strong>Download PDF</strong> to save a PDF file. In Chrome or Edge a <em>Save As</em> window lets you choose the folder;
+    other browsers save to your <em>Downloads</em> folder.
+    Click <strong>Download Markdown</strong> to save an editable copy, and <strong>Open Markdown</strong> to load it again later —
+    the form is filled back in from the file.
   </p>
 </div>
 
@@ -3435,9 +3449,7 @@ ${commNotes}
       const bytes = await MarkdownPDF.create(md, {
         footerLeft: 'Student Support Strategies' + (name ? ' — ' + name : ''),
       });
-      const safe = s => s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
-      const filename = 'Student Support Strategies' + (name ? ' - ' + safe(name) : '') + '.pdf';
-      saveFile(bytes, filename, 'application/pdf');
+      if (!await saveFile(bytes, docFileName('.pdf'), 'application/pdf')) { btn.innerHTML = label; return; }
       btn.innerHTML = '✅ PDF Saved!';
       btn.classList.add('copied');
       setTimeout(() => { btn.innerHTML = label; btn.classList.remove('copied'); }, 2600);
@@ -3450,11 +3462,237 @@ ${commNotes}
     }
   }
 
-  function saveFile(bytes, filename, type) {
+  // "Student Support Strategies - Jane Doe.pdf" / ".md"
+  function docFileName(ext) {
+    const name = val('student-name');
+    const safe = s => s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+    return 'Student Support Strategies' + (name ? ' - ' + safe(name) : '') + ext;
+  }
+
+  // ═════════════════════════════════════════════════
+  //  MARKDOWN FILES  — save the document as .md, or open a saved .md
+  //  file and fill the form back in from its contents.
+  // ═════════════════════════════════════════════════
+
+  async function downloadMarkdown() {
+    const md = document.getElementById('output-textarea').value;
+    if (!md.trim()) {
+      alert('Please generate the document first by clicking "Generate Student Support Strategies".');
+      return;
+    }
+    if (!await saveFile(new TextEncoder().encode(md), docFileName('.md'), 'text/markdown;charset=utf-8')) return;
+    const btn = document.getElementById('md-btn');
+    if (!btn.classList.contains('copied')) {
+      const label = btn.innerHTML;
+      btn.innerHTML = '✅ Markdown Saved!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = label; btn.classList.remove('copied'); }, 2600);
+    }
+  }
+
+  // Uses an "Open" dialog that starts in the folder last used for saving (Chrome, Edge);
+  // other browsers use a normal file chooser.
+  async function openMarkdown() {
+    if (window.showOpenFilePicker) {
+      try {
+        const [handle] = await window.showOpenFilePicker({
+          id: 'student-support-strategies',
+          types: [{ description: 'Markdown document',
+                    accept: { 'text/markdown': ['.md', '.markdown'], 'text/plain': ['.txt'] } }],
+        });
+        const file = await handle.getFile();
+        if (confirmReplace(file.name)) loadMarkdown((await file.text()).replace(/^\uFEFF/, ''));
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;   // user clicked Cancel
+        // any other problem: fall back to the normal file chooser below
+      }
+    }
+    const input = document.getElementById('md-file-input');
+    input.value = '';            // allow re-opening the same file
+    input.click();
+  }
+
+  document.getElementById('md-file-input').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!confirmReplace(file.name)) return;
+    const reader = new FileReader();
+    reader.onload = () => loadMarkdown(String(reader.result).replace(/^\uFEFF/, ''));
+    reader.onerror = () => alert('Sorry, the file could not be read.');
+    reader.readAsText(file);
+  });
+
+  function confirmReplace(fileName) {
+    return !document.getElementById('output-textarea').value.trim() ||
+      confirm('Opening "' + fileName + '" will replace the current form and document. Continue?');
+  }
+
+  // "### Heading" in the document → form field it came from
+  const MD_SECTIONS = {
+    'medical diagnoses':                            { notes: 'diagnoses' },
+    'allergies':                                    { notes: 'allergies' },
+    'current medications':                          { notes: 'medications' },
+    'delegated procedures':                         { grid: 'nursing-grid' },
+    'additional nursing notes':                     { notes: 'nursing-notes' },
+    'mobility status & equipment':                  { grid: 'mobility-status-grid' },
+    'mobility supports & accommodations':           { grid: 'mobility-supports-grid' },
+    'additional mobility notes':                    { notes: 'mobility-notes' },
+    'documented behaviors':                         { grid: 'behaviors-grid' },
+    'known triggers':                               { notes: 'triggers' },
+    'behavioral interventions':                     { grid: 'interventions-grid' },
+    'additional social / emotional notes':          { notes: 'socemot-notes' },
+    'recommended safety supports':                  { grid: 'safety-grid' },
+    'additional safety notes':                      { notes: 'safety-notes' },
+    'communication interventions & considerations': { grid: 'communication-grid' },
+    'additional communication notes':               { notes: 'communication-notes' },
+  };
+
+  const normKey = s => s.replace(/\s+/g, ' ').trim().toLowerCase();
+
+  function setSelect(id, value) {
+    const sel = document.getElementById(id);
+    const opt = Array.from(sel.options).find(o => normKey(o.value) === normKey(value));
+    if (opt) sel.value = opt.value;
+  }
+
+  // Put a saved document back into the form. Returns true if it looked like one of ours.
+  function fillFormFromMarkdown(md) {
+    const lines = md.split(/\r?\n/);
+    let recognized = 0;
+    const unmatched = [];
+
+    // Clear the form first (school year keeps its current value unless the file has one)
+    ['student-name', 'grade', 'dob', 'parent1-name', 'parent1-phone', 'parent2-name', 'parent2-phone']
+      .forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('parent1-rel').value = 'Mother';
+    document.getElementById('parent2-rel').value = 'Father';
+    Object.values(MD_SECTIONS).forEach(t => {
+      if (t.notes) document.getElementById(t.notes).value = '';
+      else document.querySelectorAll(`#${t.grid} input[type="checkbox"]`).forEach(cb => { cb.checked = false; });
+    });
+
+    // Demographics table:  | **Student Name** | Jane Doe |
+    const cell = s => {
+      s = s.trim();
+      return (/^\[.*\]$/.test(s) || s === '—' || s === '-') ? '' : s;
+    };
+    const DEMO = { 'student name': 'student-name', 'grade': 'grade', 'date of birth': 'dob', 'school year': 'school-year' };
+    lines.forEach(line => {
+      const m = line.match(/^\s*\|\s*\*\*(.+?)\*\*\s*\|(.*?)\|?\s*$/);
+      if (!m || !DEMO[normKey(m[1])]) return;
+      let v = cell(m[2]);
+      if (DEMO[normKey(m[1])] === 'dob') v = v.replace(/\s*\(age\s*\d+\)\s*$/i, '');
+      if (v || DEMO[normKey(m[1])] !== 'school-year') document.getElementById(DEMO[normKey(m[1])]).value = v;
+      recognized++;
+    });
+
+    // Contact table rows that follow "| Relationship | Name | Phone |"
+    const hdr = lines.findIndex(l => /^\s*\|\s*Relationship\s*\|\s*Name\s*\|\s*Phone\s*\|/i.test(l));
+    if (hdr >= 0) {
+      let p = 1;
+      for (let i = hdr + 1; i < lines.length && p <= 2 && /^\s*\|/.test(lines[i]); i++) {
+        if (/^\s*\|[\s:|-]+\|?\s*$/.test(lines[i])) continue;     // |---|---|---|
+        const cells = lines[i].trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+        setSelect(`parent${p}-rel`, cells[0] || '');
+        document.getElementById(`parent${p}-name`).value  = cell(cells[1] || '');
+        document.getElementById(`parent${p}-phone`).value = cell(cells[2] || '');
+        p++;
+      }
+      recognized++;
+    }
+
+    // "### Heading" sections — content runs until the next heading or "---"
+    for (let i = 0; i < lines.length; i++) {
+      const h = lines[i].match(/^###\s+(.+?)\s*#*\s*$/);
+      if (!h) continue;
+      const target = MD_SECTIONS[normKey(h[1])];
+      if (!target) continue;
+      recognized++;
+      const body = [];
+      for (i++; i < lines.length && !/^#{1,6}\s/.test(lines[i]) && !/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(lines[i]); i++) {
+        body.push(lines[i]);
+      }
+      i--;
+      while (body.length && !body[0].trim()) body.shift();
+      while (body.length && !body[body.length - 1].trim()) body.pop();
+      const text = body.join('\n');
+
+      if (target.notes) {
+        if (/^_none (provided|selected)_$/i.test(text.trim())) continue;
+        document.getElementById(target.notes).value =
+          body.map(l => l.replace(/\s*<br\s*\/?>\s*$/i, '')).join('\n');
+      } else {
+        const boxes = Array.from(document.querySelectorAll(`#${target.grid} input[type="checkbox"]`));
+        body.forEach(l => {
+          const m = l.match(/^\s*[-*+]\s+(.+)$/);
+          if (!m) return;
+          const cb = boxes.find(b => normKey(b.value) === normKey(m[1]));
+          if (cb) cb.checked = true;
+          else unmatched.push(`${h[1]}: ${m[1].trim()}`);
+        });
+      }
+    }
+
+    // Tidy dates / phone numbers the same way as typing them in
+    document.getElementById('dob').value = formatDate(val('dob'));
+    ['parent1-phone', 'parent2-phone'].forEach(id => { document.getElementById(id).value = formatPhone(val(id)); });
+
+    if (unmatched.length) {
+      alert('These items in the file are not on the form\'s checklists, so they were not checked:\n\n• ' +
+        unmatched.join('\n• ') +
+        '\n\nThey are still in the document text below, but will be left out if you click "Generate" again. ' +
+        'Add them to a notes box to keep them.');
+    }
+    return recognized > 0;
+  }
+
+  function loadMarkdown(md) {
+    const ta = document.getElementById('output-textarea');
+    const ok = fillFormFromMarkdown(md);
+    ta.value = md;
+    if (currentView === 'preview') renderPreview();
+    if (!ok) {
+      alert('The file was opened in the document area, but it does not look like a Student Support Strategies document, so the form was left blank.');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Keyboard shortcuts: Ctrl+S = Download Markdown, Ctrl+O = Open Markdown
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 's') { e.preventDefault(); downloadMarkdown(); }
+    else if (k === 'o') { e.preventDefault(); openMarkdown(); }
+  });
+
+  // Opens a "Save As" dialog where the browser supports it (Chrome, Edge), so the
+  // file can be saved straight to the right folder. The dialog remembers the last
+  // folder used. Other browsers save to the Downloads folder.
+  // Returns false if the user clicked Cancel.
+  async function saveFile(bytes, filename, type) {
     const blob = new Blob([bytes], { type });
+    if (window.showSaveFilePicker) {
+      const ext = filename.slice(filename.lastIndexOf('.'));
+      try {
+        const handle = await window.showSaveFilePicker({
+          id: 'student-support-strategies',
+          suggestedName: filename,
+          types: [{ description: ext === '.pdf' ? 'PDF document' : 'Markdown document',
+                    accept: { [type.split(';')[0]]: [ext] } }],
+        });
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        return true;
+      } catch (e) {
+        if (e.name === 'AbortError') return false;   // user clicked Cancel
+        // any other problem: fall back to a normal download below
+      }
+    }
     if (window.navigator && window.navigator.msSaveOrOpenBlob) {   // old Edge / IE
       window.navigator.msSaveOrOpenBlob(blob, filename);
-      return;
+      return true;
     }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -3465,6 +3703,7 @@ ${commNotes}
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
+    return true;
   }
 
   const MarkdownPDF = (() => {
